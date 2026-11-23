@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<!-- 安家成 | 日期：2026-11-16 | 模型：DeepSeek-V4.1-Flash | 功能：商业评论 Excel 上传 + LLM 情感判定（好评/中评/差评）+ 饼图与精选评论 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商业评论智能分析 · LLM</title>
+    <script src="cdn/xlsx.full.min.js"></script>
+    <script src="cdn/echarts.min.js"></script>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 56px 16px 40px;
+        }
+        .an_back {
+            position: fixed; top:10px; left:10px; z-index:50;
+            color:#fff; text-decoration:none; font-size:12px;
+            background: rgba(255,255,255,.15); padding:5px 12px; border-radius:14px;
+        }
+        .an_back:hover { background: rgba(255,255,255,.3); }
+
+        .an_wrap { max-width: 1120px; margin: 0 auto; }
+
+        /* ===== 顶部 ===== */
+        .an_topbar { text-align:center; margin-bottom: 22px; position:relative; }
+        .an_topbar h1 {
+            font-size: 24px; margin-bottom: 6px;
+            background: linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+        }
+        .an_topbar p { font-size: 12px; color:#94a3b8; }
+        .an_model-badge {
+            display:inline-block; margin-top:8px; font-size:11px; color:#a5b4fc;
+            background: rgba(99,102,241,.15); border:1px solid rgba(99,102,241,.35);
+            padding: 3px 12px; border-radius: 12px;
+        }
+        .an_settings-btn {
+            position:absolute; right:0; top:0;
+            background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+            color:#cbd5e1; width:34px; height:34px; border-radius:50%;
+            cursor:pointer; font-size:15px; transition: transform .3s, background .2s;
+        }
+        .an_settings-btn:hover { background: rgba(255,255,255,.2); transform: rotate(45deg); }
+
+        /* ===== 卡片 ===== */
+        .an_panel {
+            background: rgba(30,41,59,.55);
+            border: 1px solid rgba(148,163,184,.18);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .an_panel-title {
+            font-size: 14px; color:#cbd5e1; margin-bottom: 12px;
+            display:flex; align-items:center; justify-content:space-between; gap:10px;
+            padding-left: 10px; border-left: 3px solid #60a5fa;
+        }
+        .an_panel-title small { font-weight: normal; color:#64748b; font-size:11px; }
+
+        /* ===== 上传区 ===== */
+        .an_drop {
+            border: 2px dashed rgba(96,165,250,.45);
+            border-radius: 12px; padding: 34px 20px; text-align:center;
+            background: rgba(15,23,42,.35); cursor:pointer;
+            transition: border-color .2s, background .2s;
+        }
+        .an_drop:hover, .an_drop.an_drag {
+            border-color:#60a5fa; background: rgba(96,165,250,.08);
+        }
+        .an_drop .an_icon { font-size: 34px; margin-bottom: 8px; }
+        .an_drop .an_main { font-size:14px; color:#cbd5e1; margin-bottom:4px; }
+        .an_drop .an_hint { font-size:11px; color:#64748b; line-height:1.7; }
+        #an_file { display:none; }
+
+        .an_toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+        .an_btn {
+            background: rgba(148,163,184,.12); color:#cbd5e1;
+            border:1px solid rgba(148,163,184,.25);
+            border-radius: 9px; padding: 8px 16px; font-size:12px; cursor:pointer;
+            transition: background .2s;
+        }
+        .an_btn:hover:not(:disabled) { background: rgba(148,163,184,.28); }
+        .an_btn:disabled { opacity:.4; cursor:not-allowed; }
+        .an_btn-primary {
+            background: linear-gradient(135deg,#3b82f6,#7c3aed);
+            border:none; color:#fff; font-weight:bold;
+            padding: 9px 22px;
+        }
+        .an_btn-primary:hover:not(:disabled) { opacity:.9; }
+        .an_btn-danger { color:#fca5a5; border-color: rgba(239,68,68,.3); background: rgba(239,68,68,.1); }
+        .an_btn-danger:hover:not(:disabled) { background: rgba(239,68,68,.22); }
+
+        .an_file-info { margin-top:12px; font-size:12px; color:#94a3b8; }
+        .an_file-info b { color:#60a5fa; }
+
+        /* ===== 表格 ===== */
+        .an_table-wrap {
+            max-height: 280px; overflow:auto; border-radius:8px;
+            border:1px solid rgba(148,163,184,.15);
+        }
+        table.an_table { width:100%; border-collapse: collapse; font-size:12px; }
+        .an_table thead th {
+            position: sticky; top:0; z-index:2;
+            background:#1e293b; color:#a5b4fc; text-align:left;
+            padding: 8px 10px; font-weight:bold;
+            border-bottom:1px solid rgba(148,163,184,.25);
+            white-space:nowrap;
+        }
+        .an_table tbody td {
+            padding: 8px 10px; border-bottom:1px solid rgba(148,163,184,.08);
+            color:#cbd5e1; vertical-align: top;
+        }
+        .an_table tbody tr:hover td { background: rgba(96,165,250,.06); }
+        .an_table td.an_c { text-align:center; white-space:nowrap; }
+        .an_table td.an_content { line-height:1.6; min-width: 260px; }
+
+        .an_tag {
+            display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px;
+            white-space:nowrap;
+        }
+        .an_tag-pos { background: rgba(74,222,128,.15); color:#86efac; border:1px solid rgba(74,222,128,.35); }
+        .an_tag-neu { background: rgba(251,191,36,.15); color:#fcd34d; border:1px solid rgba(251,191,36,.35); }
+        .an_tag-neg { background: rgba(248,113,113,.15); color:#fca5a5; border:1px solid rgba(248,113,113,.35); }
+        .an_tag-wait{ background: rgba(148,163,184,.12); color:#94a3b8; border:1px solid rgba(148,163,184,.25); }
+
+        /* ===== 进度 ===== */
+        .an_progress-wrap { margin-top: 14px; display:none; }
+        .an_progress-wrap.show { display:block; }
+        .an_progress-bar {
+            height: 8px; background: rgba(148,163,184,.15); border-radius: 4px; overflow:hidden;
+        }
+        .an_progress-inner {
+            height:100%; width:0%;
+            background: linear-gradient(90deg,#3b82f6,#a78bfa);
+            transition: width .3s;
+        }
+        .an_progress-text { font-size:11px; color:#94a3b8; margin-top:6px; }
+
+        /* ===== 统计 ===== */
+        .an_stats { display:grid; grid-template-columns: repeat(4,1fr); gap:10px; margin-bottom:14px; }
+        .an_stat {
+            background: rgba(15,23,42,.5); border:1px solid rgba(148,163,184,.15);
+            border-radius:10px; padding:14px; text-align:center;
+        }
+        .an_stat .an_v { font-size:26px; font-weight:bold; font-family: Consolas, monospace; line-height:1.2; }
+        .an_stat .an_l { font-size:11px; color:#94a3b8; margin-top:2px; }
+        .an_stat-pos .an_v { color:#4ade80; }
+        .an_stat-neu .an_v { color:#fbbf24; }
+        .an_stat-neg .an_v { color:#f87171; }
+        .an_stat-total .an_v { color:#60a5fa; }
+
+        /* ===== 图表 ===== */
+        #an_chart { width:100%; height: 340px; }
+
+        /* ===== 精选评论 ===== */
+        .an_featured-grid {
+            display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+        }
+        .an_fcard {
+            background: linear-gradient(150deg, rgba(30,41,59,.9), rgba(15,23,42,.9));
+            border:1px solid rgba(148,163,184,.18);
+            border-left: 3px solid #60a5fa;
+            border-radius: 10px; padding: 14px;
+            display:flex; flex-direction:column; gap:8px;
+        }
+        .an_fcard.an_pos { border-left-color:#4ade80; }
+        .an_fcard.an_neu { border-left-color:#fbbf24; }
+        .an_fcard.an_neg { border-left-color:#f87171; }
+        .an_fcard-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+        .an_fcard-user { font-size:12px; color:#e2e8f0; font-weight:bold; }
+        .an_fcard-meta { font-size:10px; color:#64748b; }
+        .an_fcard-body { font-size:12px; line-height:1.75; color:#cbd5e1; }
+        .an_fcard-reason {
+            font-size:11px; color:#a5b4fc; line-height:1.6;
+            background: rgba(99,102,241,.1); border-radius:6px; padding:6px 8px;
+        }
+        .an_kw { display:flex; flex-wrap:wrap; gap:5px; }
+        .an_kw span {
+            font-size:10px; color:#94a3b8; background: rgba(148,163,184,.12);
+            border-radius:8px; padding:1px 7px;
+        }
+
+        .an_empty { text-align:center; color:#475569; font-size:12px; padding:26px 0; }
+
+        /* ===== Toast ===== */
+        .an_toast {
+            position: fixed; top: 20px; left:50%; transform: translateX(-50%);
+            background: rgba(15,23,42,.96); border:1px solid #60a5fa;
+            color:#dbeafe; padding: 8px 20px; border-radius: 20px; font-size:12px;
+            opacity:0; pointer-events:none; transition: opacity .25s, top .25s; z-index:300;
+        }
+        .an_toast.show { opacity:1; top: 34px; }
+        .an_toast.ok  { border-color:#4ade80; color:#bbf7d0; }
+        .an_toast.err { border-color:#f87171; color:#fecaca; }
+
+        /* ===== 设置弹窗 ===== */
+        .an_modal {
+            position: fixed; inset:0; background: rgba(0,0,0,.6); z-index:200;
+            display:none; align-items:center; justify-content:center;
+        }
+        .an_modal.show { display:flex; }
+        .an_modal-box {
+            background:#1e293b; border:1px solid rgba(148,163,184,.25);
+            border-radius:14px; padding:22px; width:92%; max-width:480px;
+        }
+        .an_modal-box h3 { font-size:15px; margin-bottom:14px; color:#f1f5f9; }
+        .an_field { margin-bottom:12px; }
+        .an_field label { display:block; font-size:11px; color:#94a3b8; margin-bottom:5px; }
+        .an_field input, .an_field select {
+            width:100%; background:#0f172a; border:1px solid rgba(148,163,184,.3);
+            border-radius:8px; padding:9px 12px; color:#e2e8f0; font-size:13px;
+            font-family: Consolas, monospace; outline:none;
+        }
+        .an_field input:focus, .an_field select:focus { border-color:#60a5fa; }
+        .an_modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:16px; }
+        .an_modal-actions button {
+            padding:8px 18px; border-radius:8px; font-size:12px; cursor:pointer; border:none;
+        }
+        .an_modal-cancel { background: rgba(148,163,184,.15); color:#cbd5e1; }
+        .an_modal-save { background: linear-gradient(135deg,#3b82f6,#7c3aed); color:#fff; font-weight:bold; }
+
+        ::-webkit-scrollbar { width:8px; height:8px; }
+        ::-webkit-scrollbar-thumb { background: rgba(148,163,184,.25); border-radius:4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,.45); }
+
+        @media (max-width: 720px) {
+            .an_stats { grid-template-columns: repeat(2,1fr); }
+        }
+    </style>
+</head>
+<body>
+    <a class="an_back" href="index.html">← 返回首页</a>
+
+    <div class="an_wrap">
+        <div class="an_topbar">
+            <h1>🛒 商业评论智能分析</h1>
+            <p>上传 Excel 评论表 → 大模型逐条判定 好评 / 中评 / 差评 → 饼图统计 + 精选评论</p>
+            <span class="an_model-badge" id="an_modelBadge">模型加载中…</span>
+            <button class="an_settings-btn" id="an_settingsBtn" title="API 设置">⚙️</button>
+        </div>
+
+        <!-- ① 上传 -->
+        <div class="an_panel">
+            <div class="an_panel-title">
+                <span>① 上传评论 Excel</span>
+                <small>支持 .xlsx / .xls / .csv · 列：评论ID | 用户名 | 商品/服务 | 星级 | 评论内容 | 评论日期</small>
+            </div>
+            <div class="an_drop" id="an_drop">
+                <div class="an_icon">📊</div>
+                <div class="an_main">点击选择 Excel 文件，或拖拽到此处</div>
+                <div class="an_hint">
+                    根目录已提供 3 份模拟数据：<br>
+                    商业评论数据1-生鲜电商.xlsx · 商业评论数据2-在线教育.xlsx · 商业评论数据3-家电数码.xlsx
+                </div>
+                <input type="file" id="an_file" accept=".xlsx,.xls,.csv">
+            </div>
+            <div class="an_toolbar">
+                <button class="an_btn" id="an_tplBtn">⬇ 下载 Excel 模板</button>
+                <button class="an_btn an_btn-danger" id="an_clearBtn">🗑 清空数据</button>
+                <button class="an_btn an_btn-primary" id="an_analyzeBtn" disabled>🤖 开始 AI 分析</button>
+            </div>
+            <div class="an_file-info" id="an_fileInfo">尚未加载数据</div>
+
+            <div class="an_progress-wrap" id="an_progressWrap">
+                <div class="an_progress-bar"><div class="an_progress-inner" id="an_progressInner"></div></div>
+                <div class="an_progress-text" id="an_progressText"></div>
+            </div>
+        </div>
+
+        <!-- ② 预览 -->
+        <div class="an_panel" id="an_previewPanel" style="display:none;">
+            <div class="an_panel-title">
+                <span>② 评论数据预览</span>
+                <small id="an_previewCount"></small>
+            </div>
+            <div class="an_table-wrap">
+                <table class="an_table">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>用户名</th><th>商品/服务</th><th>星级</th>
+                            <th>评论内容</th><th>日期</th><th>AI 判定</th>
+                        </tr>
+                    </thead>
+                    <tbody id="an_previewBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ③ 结果 -->
+        <div class="an_panel" id="an_resultPanel" style="display:none;">
+            <div class="an_panel-title">
+                <span>③ 分析结果</span>
+                <small id="an_resultMeta"></small>
+            </div>
+            <div class="an_stats">
+                <div class="an_stat an_stat-total"><div class="an_v" id="an_statTotal">0</div><div class="an_l">评论总数</div></div>
+                <div class="an_stat an_stat-pos"><div class="an_v" id="an_statPos">0</div><div class="an_l">好评</div></div>
+                <div class="an_stat an_stat-neu"><div class="an_v" id="an_statNeu">0</div><div class="an_l">中评</div></div>
+                <div class="an_stat an_stat-neg"><div class="an_v" id="an_statNeg">0</div><div class="an_l">差评</div></div>
+            </div>
+        </div>
+
+        <!-- ④ 饼图 -->
+        <div class="an_panel" id="an_chartPanel" style="display:none;">
+            <div class="an_panel-title"><span>④ 情感分布饼图</span><small>好评 / 中评 / 差评</small></div>
+            <div id="an_chart"></div>
+        </div>
+
+        <!-- ⑤ 精选 -->
+        <div class="an_panel" id="an_featuredPanel" style="display:none;">
+            <div class="an_panel-title">
+                <span>⑤ 有价值的精选评论</span>
+                <small id="an_featuredCount"></small>
+            </div>
+            <div class="an_featured-grid" id="an_featured"></div>
+        </div>
+    </div>
+
+    <div class="an_toast" id="an_toast"></div>
+
+    <!-- 设置弹窗 -->
+    <div class="an_modal" id="an_modal">
+        <div class="an_modal-box">
+            <h3>⚙️ 大模型 API 设置</h3>
+            <div class="an_field">
+                <label>Base URL</label>
+                <input type="text" id="an_inpBase" placeholder="https://api.baiyulabs.com/v1">
+            </div>
+            <div class="an_field">
+                <label>API Key</label>
+                <input type="text" id="an_inpKey" placeholder="sk-...">
+            </div>
+            <div class="an_field">
+                <label>模型</label>
+                <select id="an_inpModel">
+                    <option value="deepseek-v4.1-flash">deepseek-v4.1-flash（推荐）</option>
+                    <option value="deepseek-v4-pro">deepseek-v4-pro（更强）</option>
+                </select>
+            </div>
+            <div class="an_modal-actions">
+                <button class="an_modal-cancel" id="an_modalCancel">取消</button>
+                <button class="an_modal-save" id="an_modalSave">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= API 配置（与 chat.html / kb-chat.html 共用 key） =================
+        const an_API = {
+            get baseUrl() {
+                return localStorage.getItem("an_baiyulabs_base") || "https://api.baiyulabs.com/v1";
+            },
+            set baseUrl(v) { localStorage.setItem("an_baiyulabs_base", v.trim().replace(/\/$/, "")); },
+            get model() {
+                return localStorage.getItem("an_baiyulabs_model") || "deepseek-v4.1-flash";
+            },
+            set model(v) { localStorage.setItem("an_baiyulabs_model", v); },
+            get apiKey() {
+                return localStorage.getItem("an_baiyulabs_key") ||
+                       "sk-9dAYudJAgKhmiXSbgEAUHIyGWKgJWszGXwizueHGQwruU2IY";
+            },
+            set apiKey(v) { localStorage.setItem("an_baiyulabs_key", v.trim()); },
+            get url() { return this.baseUrl + "/chat/completions"; }
+        };
+
+        // ================= 状态 =================
+        let an_reviews = [];        // [{rid,user,subject,star,content,date}]
+        let an_results = {};        // rid -> {sentiment,score,featured,keywords,reason}
+        let an_chart = null;
+        let an_analyzing = false;
+
+        const AN_BATCH_SIZE = 8;
+
+        // ================= DOM =================
+        const an_drop      = document.getElementById("an_drop");
+        const an_fileInput = document.getElementById("an_file");
+        const an_fileInfo  = document.getElementById("an_fileInfo");
+        const an_tplBtn    = document.getElementById("an_tplBtn");
+        const an_clearBtn  = document.getElementById("an_clearBtn");
+        const an_analyzeBtn= document.getElementById("an_analyzeBtn");
+        const an_progressWrap = document.getElementById("an_progressWrap");
+        const an_progressInner= document.getElementById("an_progressInner");
+        const an_progressText = document.getElementById("an_progressText");
+        const an_previewPanel = document.getElementById("an_previewPanel");
+        const an_previewBody  = document.getElementById("an_previewBody");
+        const an_previewCount = document.getElementById("an_previewCount");
+        const an_resultPanel  = document.getElementById("an_resultPanel");
+        const an_resultMeta   = document.getElementById("an_resultMeta");
+        const an_chartPanel   = document.getElementById("an_chartPanel");
+        const an_featuredPanel= document.getElementById("an_featuredPanel");
+        const an_featured     = document.getElementById("an_featured");
+        const an_featuredCount= document.getElementById("an_featuredCount");
+        const an_modelBadge   = document.getElementById("an_modelBadge");
+
+        // ================= 工具 =================
+        function an_toast(msg, type) {
+            const t = document.getElementById("an_toast");
+            t.textContent = msg;
+            t.className = "an_toast show" + (type ? " " + type : "");
+            clearTimeout(an_toast._h);
+            an_toast._h = setTimeout(() => { t.className = "an_toast"; }, 2600);
+        }
+
+        const an_SENTI_TEXT = { positive: "好评", neutral: "中评", negative: "差评" };
+        const an_SENTI_CLASS = { positive: "an_tag-pos", neutral: "an_tag-neu", negative: "an_tag-neg" };
+
+        // 归一化情感值（兼容中文与英文返回）
+        function an_normSentiment(v) {
+            const s = String(v || "").toLowerCase();
+            if (s.includes("pos") || s.includes("好") || s.includes("正面")) return "positive";
+            if (s.includes("neg") || s.includes("差") || s.includes("负面")) return "negative";
+            return "neutral";
+        }
+
+        // ================= 读取 Excel =================
+        function an_readExcel(file) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = XLSX.read(data, { type: "array" });
+                    const ws = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+                    an_parseRows(rows, file.name);
+                } catch (err) {
+                    console.error("❌ Excel 解析失败:", err);
+                    an_toast("Excel 解析失败：" + err.message, "err");
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // 智能识别列
+        function an_parseRows(rows, fileName) {
+            const clean = rows.filter(r => r.some(c => String(c).trim() !== ""));
+            if (clean.length < 2) { an_toast("表格为空或没有数据行", "err"); return; }
+
+            const header = clean[0].map(c => String(c).trim().toLowerCase());
+            // 关键词按“从具体到宽泛”排序，且列不重复占用，避免「评论ID」被误判为「评论内容」
+            const an_used = new Set();
+            const find = kws => {
+                for (let k = 0; k < kws.length; k++) {
+                    for (let i = 0; i < header.length; i++) {
+                        if (an_used.has(i)) continue;
+                        if (header[i].includes(kws[k])) { an_used.add(i); return i; }
+                    }
+                }
+                return -1;
+            };
+            let idxId = find(["评论id", "编号", "id"]);
+            let idxUser = find(["用户名", "用户", "昵称", "reviewer", "author", "user", "name"]);
+            let idxSubject = find(["商品/服务", "商品", "服务", "产品", "product", "service", "item"]);
+            let idxStar = find(["星级", "评分", "分数", "rating", "star", "score"]);
+            let idxContent = find(["评论内容", "评论", "内容", "content", "comment", "review", "text"]);
+            let idxDate = find(["评论日期", "日期", "时间", "date", "time"]);
+
+            const hasHeader = idxContent >= 0;
+            // 没有表头时按固定列顺序兜底
+            if (!hasHeader) {
+                idxId = 0; idxUser = 1; idxSubject = 2; idxStar = 3; idxContent = 4; idxDate = 5;
+            }
+
+            const body = hasHeader ? clean.slice(1) : clean;
+            const list = [];
+            body.forEach((r, i) => {
+                const content = String(r[idxContent] ?? "").trim();
+                if (!content) return;
+                list.push({
+                    rid: idxId >= 0 && String(r[idxId] ?? "").trim() !== ""
+                        ? String(r[idxId]).trim()
+                        : String(i + 1),
+                    user: idxUser >= 0 ? String(r[idxUser] ?? "").trim() : "匿名",
+                    subject: idxSubject >= 0 ? String(r[idxSubject] ?? "").trim() : "",
+                    star: idxStar >= 0 ? (parseFloat(r[idxStar]) || "") : "",
+                    content,
+                    date: idxDate >= 0 ? String(r[idxDate] ?? "").trim() : ""
+                });
+            });
+
+            if (list.length === 0) { an_toast("没有解析到有效的评论内容", "err"); return; }
+
+            an_reviews = list;
+            an_results = {};
+            an_analyzeBtn.disabled = false;
+            an_fileInfo.innerHTML = "已加载 <b>" + fileName + "</b> · 共 <b>" + list.length + "</b> 条评论";
+            an_resultPanel.style.display = "none";
+            an_chartPanel.style.display = "none";
+            an_featuredPanel.style.display = "none";
+            an_progressWrap.classList.remove("show");
+
+            an_renderPreview();
+            an_toast("✅ 成功加载 " + list.length + " 条评论", "ok");
+            console.log("📄 Excel 解析结果：", list);
+        }
+
+        function an_renderPreview() {
+            an_previewPanel.style.display = "block";
+            an_previewCount.textContent = "共 " + an_reviews.length + " 条";
+            an_previewBody.innerHTML = "";
+            an_reviews.forEach(r => {
+                const tr = document.createElement("tr");
+                const res = an_results[r.rid];
+                const tag = res
+                    ? '<span class="an_tag ' + an_SENTI_CLASS[res.sentiment] + '">' + an_SENTI_TEXT[res.sentiment] + "</span>"
+                    : '<span class="an_tag an_tag-wait">待分析</span>';
+                tr.innerHTML =
+                    '<td class="an_c">' + an_esc(r.rid) + "</td>" +
+                    '<td>' + an_esc(r.user) + "</td>" +
+                    '<td>' + an_esc(r.subject) + "</td>" +
+                    '<td class="an_c">' + an_esc(r.star) + "</td>" +
+                    '<td class="an_content">' + an_esc(r.content) + "</td>" +
+                    '<td class="an_c">' + an_esc(r.date) + "</td>" +
+                    '<td class="an_c">' + tag + "</td>";
+                an_previewBody.appendChild(tr);
+            });
+        }
+
+        function an_esc(s) {
+            return String(s == null ? "" : s)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // ================= 上传交互 =================
+        an_drop.addEventListener("click", () => an_fileInput.click());
+        an_drop.addEventListener("dragover", e => { e.preventDefault(); an_drop.classList.add("an_drag"); });
+        an_drop.addEventListener("dragleave", () => an_drop.classList.remove("an_drag"));
+        an_drop.addEventListener("drop", e => {
+            e.preventDefault();
+            an_drop.classList.remove("an_drag");
+            if (e.dataTransfer.files[0]) an_readExcel(e.dataTransfer.files[0]);
+        });
+        an_fileInput.addEventListener("change", e => {
+            if (e.target.files[0]) an_readExcel(e.target.files[0]);
+        });
+
+        an_clearBtn.addEventListener("click", () => {
+            an_reviews = []; an_results = {};
+            an_fileInput.value = "";
+            an_fileInfo.textContent = "尚未加载数据";
+            an_analyzeBtn.disabled = true;
+            an_previewPanel.style.display = "none";
+            an_resultPanel.style.display = "none";
+            an_chartPanel.style.display = "none";
+            an_featuredPanel.style.display = "none";
+            an_progressWrap.classList.remove("show");
+            an_toast("已清空");
+        });
+
+        // ================= 下载模板 =================
+        an_tplBtn.addEventListener("click", () => {
+            const aoa = [
+                ["评论ID", "用户名", "商品/服务", "星级", "评论内容", "评论日期"],
+                [1, "示例用户A", "生鲜电商", 5, "车厘子很新鲜，物流也快，包装完好，会回购。", "2026-11-01"],
+                [2, "示例用户B", "生鲜电商", 3, "东西还行，价格偏贵，没有特别惊喜。", "2026-11-02"],
+                [3, "示例用户C", "生鲜电商", 1, "收到时已经坏了一半，客服处理很慢，不会再买。", "2026-11-03"]
+            ];
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws["!cols"] = [{ wch: 8 }, { wch: 16 }, { wch: 14 }, { wch: 7 }, { wch: 60 }, { wch: 13 }];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "评论数据");
+            XLSX.writeFile(wb, "商业评论模板.xlsx");
+            an_toast("📥 模板已下载", "ok");
+        });
+
+        // ================= 大模型调用 =================
+        // 注意：实测该接口的模型会忽略 system 指令，所以把“纯 JSON”约束写进 user 消息
+        const an_INSTRUCTION = [
+            "严格只输出一个 JSON 对象：第一个字符必须是 {，最后一个字符必须是 }。",
+            "禁止输出任何解释、前言、总结、Markdown 代码块或多余文字。",
+            "",
+            "任务：对下面每一条商业评论判定情感（好评/中评/差评）。",
+            "",
+            "输出格式：",
+            '{"results":[{"id":1,"sentiment":"positive","score":5,"featured":true,"keywords":["新鲜","物流快"],"reason":"简短理由"}]}',
+            "",
+            "字段约束：",
+            '- id：原样返回输入中的 id；',
+            '- sentiment：只能是 "positive"、"neutral"、"negative"；',
+            "- score：1~5 的整数；",
+            "- featured：true/false，该评论是否信息量大、有建设性、值得作为精选展示（含具体细节、使用场景、改进建议，或极具代表性的强烈情绪）；",
+            "- keywords：1~3 个中文关键词；",
+            "- reason：不超过 30 字的中文理由。",
+            "",
+            "判定标准：明确推荐、称赞、复购意愿 → positive；明显不满、投诉、退货、不推荐 → negative；中性陈述、褒贬参半但情绪不强 → neutral。",
+            "输出 results 的条数必须与输入评论条数完全一致，顺序一致。",
+            "",
+            "待判定数据："
+        ].join("\n");
+
+        function an_extractJSON(text) {
+            let s = String(text || "").trim();
+            s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "");
+            const a = s.indexOf("{");
+            const b = s.lastIndexOf("}");
+            if (a >= 0 && b > a) s = s.slice(a, b + 1);
+            return JSON.parse(s);
+        }
+
+        async function an_callBatch(batch, batchNo, totalBatch) {
+            const payload = {
+                reviews: batch.map(r => ({ id: r.rid, content: r.content, star: r.star }))
+            };
+
+            async function an_request(extraHint) {
+                const userContent = an_INSTRUCTION + "\n" +
+                    JSON.stringify(payload, null, 0) +
+                    (extraHint ? "\n\n" + extraHint : "");
+                const messages = [{ role: "user", content: userContent }];
+                const body = {
+                    model: an_API.model,
+                    messages,
+                    temperature: 0.1,
+                    max_tokens: 2048
+                };
+
+                // ===== 控制台：发送给大模型的数据 =====
+                console.group("📤 发送给大模型的数据 · 第 " + batchNo + "/" + totalBatch + " 批" + (extraHint ? "（重试）" : ""));
+                console.log("URL:", an_API.url);
+                console.log("Model:", an_API.model);
+                console.log("User Payload（评论数组）:", payload);
+                console.log("完整 messages:", messages);
+                console.log("请求体 JSON:", JSON.stringify(body));
+                console.groupEnd();
+
+                const t0 = performance.now();
+                const res = await fetch(an_API.url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + an_API.apiKey
+                    },
+                    body: JSON.stringify(body)
+                });
+                const raw = await res.text();
+                const cost = Math.round(performance.now() - t0);
+
+                // ===== 控制台：从大模型获得的数据 =====
+                console.group("📥 从大模型获得的数据 · 第 " + batchNo + "/" + totalBatch + " 批" + (extraHint ? "（重试）" : ""));
+                console.log("HTTP 状态:", res.status, res.statusText, "· 耗时 " + cost + "ms");
+                console.log("原始响应文本:", raw);
+                console.groupEnd();
+
+                if (!res.ok) {
+                    let m = raw;
+                    try { m = JSON.parse(raw).error.message || raw; } catch (e) {}
+                    throw new Error("(" + res.status + ") " + m);
+                }
+
+                const data = JSON.parse(raw);
+                const content = data && data.choices && data.choices[0] && data.choices[0].message
+                    ? data.choices[0].message.content : "";
+
+                console.group("🧾 大模型返回内容解析");
+                console.log("message.content:", content);
+                console.log("usage:", data.usage);
+                console.groupEnd();
+
+                return an_extractJSON(content);
+            }
+
+            try {
+                const parsed = await an_request("");
+                console.log("✅ JSON 解析成功:", parsed);
+                return parsed;
+            } catch (err) {
+                console.warn("⚠️ 首次解析失败，重试一次：", err.message);
+                const parsed = await an_request("注意：你上一次的回复不是合法 JSON。这一次必须只输出 JSON 对象，不要任何其他文字。");
+                console.log("✅ 重试后 JSON 解析成功:", parsed);
+                return parsed;
+            }
+        }
+
+        // ================= 开始分析 =================
+        an_analyzeBtn.addEventListener("click", async () => {
+            if (an_analyzing || an_reviews.length === 0) return;
+            an_analyzing = true;
+            an_analyzeBtn.disabled = true;
+            an_analyzeBtn.textContent = "⏳ 分析中…";
+            an_results = {};
+            an_progressWrap.classList.add("show");
+            an_progressInner.style.width = "0%";
+            an_progressText.textContent = "准备中…";
+
+            const batches = [];
+            for (let i = 0; i < an_reviews.length; i += AN_BATCH_SIZE) {
+                batches.push(an_reviews.slice(i, i + AN_BATCH_SIZE));
+            }
+
+            let done = 0, failed = 0;
+
+            console.group("🚀 商业评论分析任务开始");
+            console.log("评论总数:", an_reviews.length, "· 批次数:", batches.length, "· 每批:", AN_BATCH_SIZE);
+            console.groupEnd();
+
+            for (let i = 0; i < batches.length; i++) {
+                const batch = batches[i];
+                an_progressText.textContent = "正在分析第 " + (i + 1) + " / " + batches.length + " 批（" + batch.length + " 条）…";
+                try {
+                    const parsed = await an_callBatch(batch, i + 1, batches.length);
+                    const arr = parsed && Array.isArray(parsed.results) ? parsed.results : [];
+                    arr.forEach(item => {
+                        const rid = String(item.id ?? item.rid ?? "").trim();
+                        if (!rid) return;
+                        an_results[rid] = {
+                            sentiment: an_normSentiment(item.sentiment ?? item.label),
+                            score: Math.max(1, Math.min(5, parseInt(item.score, 10) || 3)),
+                            featured: !!item.featured,
+                            keywords: Array.isArray(item.keywords) ? item.keywords.slice(0, 3).map(String) : [],
+                            reason: String(item.reason || "").slice(0, 60)
+                        };
+                    });
+                    // 本批缺失的 id 用中性兜底
+                    batch.forEach(r => {
+                        if (!an_results[r.rid]) {
+                            an_results[r.rid] = { sentiment: "neutral", score: 3, featured: false, keywords: [], reason: "模型未返回该条结果" };
+                        }
+                    });
+                } catch (err) {
+                    failed++;
+                    console.error("❌ 第 " + (i + 1) + " 批失败:", err);
+                    batch.forEach(r => {
+                        an_results[r.rid] = { sentiment: "neutral", score: 3, featured: false, keywords: [], reason: "分析失败：" + err.message };
+                    });
+                }
+                done++;
+                const pct = Math.round(done / batches.length * 100);
+                an_progressInner.style.width = pct + "%";
+                an_progressText.textContent = "已完成 " + done + " / " + batches.length + " 批（" + pct + "%）";
+            }
+
+            an_renderPreview();
+            an_renderResults();
+
+            console.group("📊 最终汇总");
+            console.log("判定结果映射:", an_results);
+            const st = an_countSentiment();
+            console.log("好评:", st.positive, "中评:", st.neutral, "差评:", st.negative);
+            console.groupEnd();
+
+            an_analyzing = false;
+            an_analyzeBtn.disabled = false;
+            an_analyzeBtn.textContent = "🤖 重新分析";
+            an_toast(failed ? "完成，但有 " + failed + " 批失败" : "🎉 分析完成", failed ? "err" : "ok");
+        });
+
+        // ================= 统计与渲染 =================
+        function an_countSentiment() {
+            const st = { positive: 0, neutral: 0, negative: 0 };
+            an_reviews.forEach(r => {
+                const res = an_results[r.rid];
+                if (res) st[res.sentiment]++;
+            });
+            return st;
+        }
+
+        function an_renderResults() {
+            const st = an_countSentiment();
+            const total = an_reviews.length;
+            document.getElementById("an_statTotal").textContent = total;
+            document.getElementById("an_statPos").textContent = st.positive;
+            document.getElementById("an_statNeu").textContent = st.neutral;
+            document.getElementById("an_statNeg").textContent = st.negative;
+
+            const analyzed = st.positive + st.neutral + st.negative;
+            const avg = analyzed
+                ? (an_reviews.reduce((s, r) => s + (an_results[r.rid] ? an_results[r.rid].score : 0), 0) / analyzed).toFixed(2)
+                : "0.00";
+            an_resultMeta.textContent = "平均评分 " + avg + " / 5";
+            an_resultPanel.style.display = "block";
+
+            an_renderChart(st);
+            an_renderFeatured();
+        }
+
+        function an_renderChart(st) {
+            an_chartPanel.style.display = "block";
+            if (!an_chart) {
+                an_chart = echarts.init(document.getElementById("an_chart"), null, { renderer: "canvas" });
+                window.addEventListener("resize", () => an_chart && an_chart.resize());
+            }
+            const chartData = [
+                { value: st.positive, name: "好评", itemStyle: { color: "#4ade80" } },
+                { value: st.neutral,  name: "中评", itemStyle: { color: "#fbbf24" } },
+                { value: st.negative, name: "差评", itemStyle: { color: "#f87171" } }
+            ];
+            console.log("📈 饼图数据:", chartData);
+
+            an_chart.setOption({
+                backgroundColor: "transparent",
+                tooltip: {
+                    trigger: "item",
+                    backgroundColor: "rgba(15,23,42,.95)",
+                    borderColor: "rgba(148,163,184,.35)",
+                    textStyle: { color: "#e2e8f0", fontSize: 12 },
+                    formatter: function (p) {
+                        return p.name + "：<b>" + p.value + "</b> 条（" + p.percent + "%）";
+                    }
+                },
+                legend: {
+                    bottom: 6,
+                    textStyle: { color: "#94a3b8", fontSize: 12 },
+                    itemWidth: 12, itemHeight: 12, icon: "circle"
+                },
+                series: [{
+                    name: "情感分布",
+                    type: "pie",
+                    radius: ["42%", "68%"],
+                    center: ["50%", "45%"],
+                    avoidLabelOverlap: true,
+                    itemStyle: {
+                        borderColor: "#0f172a",
+                        borderWidth: 2,
+                        borderRadius: 6
+                    },
+                    label: {
+                        color: "#cbd5e1",
+                        fontSize: 12,
+                        formatter: "{b}\n{c} 条 · {d}%"
+                    },
+                    labelLine: { lineStyle: { color: "rgba(148,163,184,.4)" } },
+                    emphasis: {
+                        scale: true,
+                        scaleSize: 8,
+                        label: { fontSize: 14, fontWeight: "bold", color: "#fff" },
+                        itemStyle: { shadowBlur: 18, shadowColor: "rgba(96,165,250,.6)" }
+                    },
+                    data: chartData
+                }]
+            }, true);
+        }
+
+        function an_renderFeatured() {
+            an_featuredPanel.style.display = "block";
+
+            // 优先用模型标记的 featured；不足时按 score 与内容长度兜底
+            let picks = an_reviews.filter(r => an_results[r.rid] && an_results[r.rid].featured);
+            if (picks.length < 4) {
+                const sorted = an_reviews
+                    .filter(r => !picks.includes(r))
+                    .sort((a, b) => {
+                        const ra = an_results[a.rid] || {}, rb = an_results[b.rid] || {};
+                        return (rb.score || 0) - (ra.score || 0) || b.content.length - a.content.length;
+                    });
+                picks = picks.concat(sorted.slice(0, Math.max(0, 6 - picks.length)));
+            }
+            picks = picks.slice(0, 8);
+
+            an_featuredCount.textContent = "共 " + picks.length + " 条";
+            an_featured.innerHTML = "";
+
+            if (picks.length === 0) {
+                an_featured.innerHTML = '<div class="an_empty">暂无精选评论</div>';
+                return;
+            }
+
+            picks.forEach(r => {
+                const res = an_results[r.rid] || { sentiment: "neutral", score: 3, keywords: [], reason: "" };
+                const card = document.createElement("div");
+                card.className = "an_fcard an_" + res.sentiment.slice(0, 3);
+                const kw = res.keywords.length
+                    ? '<div class="an_kw">' + res.keywords.map(k => "<span>" + an_esc(k) + "</span>").join("") + "</div>"
+                    : "";
+                card.innerHTML =
+                    '<div class="an_fcard-head">' +
+                        '<span class="an_fcard-user">' + an_esc(r.user) + "</span>" +
+                        '<span class="an_tag ' + an_SENTI_CLASS[res.sentiment] + '">' +
+                            an_SENTI_TEXT[res.sentiment] + " · " + res.score + "分</span>" +
+                    "</div>" +
+                    '<div class="an_fcard-meta">#' + an_esc(r.rid) + " · " + an_esc(r.subject || "—") +
+                        (r.date ? " · " + an_esc(r.date) : "") + "</div>" +
+                    '<div class="an_fcard-body">' + an_esc(r.content) + "</div>" +
+                    kw +
+                    (res.reason ? '<div class="an_fcard-reason">💡 ' + an_esc(res.reason) + "</div>" : "");
+                an_featured.appendChild(card);
+            });
+        }
+
+        // ================= 设置弹窗 =================
+        const an_modal     = document.getElementById("an_modal");
+        const an_settingsBtn = document.getElementById("an_settingsBtn");
+        const an_inpBase   = document.getElementById("an_inpBase");
+        const an_inpKey    = document.getElementById("an_inpKey");
+        const an_inpModel  = document.getElementById("an_inpModel");
+        const an_modalCancel = document.getElementById("an_modalCancel");
+        const an_modalSave = document.getElementById("an_modalSave");
+
+        function an_refreshBadge() {
+            an_modelBadge.textContent = "模型：" + an_API.model + " · 接口：" + an_API.baseUrl;
+        }
+        an_settingsBtn.addEventListener("click", () => {
+            an_inpBase.value = an_API.baseUrl;
+            an_inpKey.value = an_API.apiKey;
+            an_inpModel.value = an_API.model;
+            an_modal.classList.add("show");
+        });
+        an_modalCancel.addEventListener("click", () => an_modal.classList.remove("show"));
+        an_modal.addEventListener("click", e => { if (e.target === an_modal) an_modal.classList.remove("show"); });
+        an_modalSave.addEventListener("click", () => {
+            const k = an_inpKey.value.trim();
+            if (!k.startsWith("sk-")) { alert("API Key 应以 sk- 开头"); return; }
+            an_API.baseUrl = an_inpBase.value || "https://api.baiyulabs.com/v1";
+            an_API.apiKey = k;
+            an_API.model = an_inpModel.value;
+            an_modal.classList.remove("show");
+            an_refreshBadge();
+            an_toast("设置已保存", "ok");
+        });
+
+        // ================= 启动 =================
+        an_refreshBadge();
+        console.log("%c🛒 商业评论智能分析已就绪", "color:#60a5fa;font-weight:bold");
+        console.log("提示：上传 Excel 后点击「开始 AI 分析」，发送与大模型返回的数据都会在此控制台输出。");
+    </script>
+</body>
+</html>

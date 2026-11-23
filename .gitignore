@@ -9,3 +9,10 @@ git-backup/
 
 AI辅助化教学/
 vibe-fullstack/
+
+# 技能安装生成的工具目录与清单（不纳入版本库）
+.agents/
+.claude/
+agent/
+skills-lock.json
+

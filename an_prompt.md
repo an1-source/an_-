@@ -290,3 +290,56 @@ C:\Users\安家成\Desktop\全栈提示词.docx：在当前项目根目录创建
 
 ## 2026-11-05 | opencode/mimo-v2.6-flash-free
 完成新闻列表页面，新闻的数据存在数据库表里。网页显示后端接口链接和数据内容；完成图文列表页面的显示，图片可用网络图片或自己创造。一个新的数据库表
+
+---
+
+**时间**: 2026-11-16 13:49:20
+**模型**: DeepSeek-V4.1-Flash
+**提示词**: 
+
+完成商业评论的上传和llm进行评价功能上传的是一个excel文件，里面有若干商业评论，格式自拟。上传商业评论后llm会对每一条评论进行判断：好评、中评、差评，将结果返回，前端以饼状图的形式显示，并显示有价值的精选的评论。在根目录下生成3个excel模拟数据，每个20条评论，可以下载Excel模板，llm返回的是json，格式确定好，发送给大模型获取的数据和从大模型获得的数据在控制台里显示。
+
+---
+
+## 2026-11-16 14:07:03
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 根据我的项目完成项目报告
+
+---
+
+## 2026-11-23 14:01:14
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 安装mcp：{"servers":{"supabase":{"type":"http","url":"https://mcp.supabase.com/mcp?project_ref=jnzigrtvrvlvrqcunqdq&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"}}}，安装skill：npx skills add supabase/agent-skills
+
+---
+
+## 2026-11-23 14:27:38
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 完成一个新闻列表的设计与实现，后台和数据库使用supabase，cdn下载到本地，表里有20条有意义的模拟数据。数据库信息在根目录的database.md文件记录。
+
+---
+
+## 2026-11-23 14:38:33
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 完成一个新闻列表的设计与实现，后台和数据库使用supabase，cdn下载到本地，表里有20条有意义的模拟数据。数据库信息在根目录的database.md文件记录。所有修改的文件都在frontend目录，不修改任何backend目录，使用supabase mcp。
+
+---
+
+## 2026-11-23 14:38:58
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 完成一个新闻列表的设计与实现，后台和数据库使用supabase，cdn下载到本地，表里有20条有意义的模拟数据。数据库信息在根目录的database.md文件记录。所有修改的文件都在frontend目录，不修改任何backend目录，使用supabase mcp。
