@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<!-- 安家成 | 日期：2026-11-26 | 模型：DeepSeek-V4.1-Flash | 功能：个人简历 HTML 版（canvas 粒子背景动画 + 双栏排版） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="安家成的个人简历：Python 工程师方向，计算机科学与技术本科在读。">
+    <title>安家成 · 个人简历</title>
+    <style>
+        :root {
+            --an-ink: #24303f;
+            --an-ink-soft: #5b6779;
+            --an-navy: #16324f;
+            --an-navy-deep: #0c2033;
+            --an-gold: #c9a227;
+            --an-gold-soft: #e5cd7d;
+            --an-line: #e4e9f0;
+            --an-paper: #ffffff;
+            --an-bg: #eef1f6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 48px 24px 40px;
+            color: var(--an-ink);
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+            font-size: 15px;
+            line-height: 1.75;
+            background:
+                radial-gradient(circle at 12% 6%, rgba(201, 162, 39, 0.12), transparent 32rem),
+                radial-gradient(circle at 88% 12%, rgba(22, 50, 79, 0.14), transparent 34rem),
+                linear-gradient(160deg, #f4f6fa 0%, #e9edf4 55%, #e3e8f1 100%);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==================== 背景动画 ==================== */
+        .an_bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .an_back {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 15px;
+            border: 1px solid rgba(22, 50, 79, 0.16);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(8px);
+            color: var(--an-navy);
+            font-size: 12.5px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .an_back:hover {
+            border-color: var(--an-gold);
+            color: #8a6d0f;
+            transform: translateX(-2px);
+        }
+
+        /* ==================== 简历主体 ==================== */
+        .an_resume {
+            position: relative;
+            z-index: 1;
+            width: min(1040px, 100%);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 326px minmax(0, 1fr);
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--an-paper);
+            box-shadow:
+                0 30px 70px rgba(20, 35, 55, 0.18),
+                0 4px 14px rgba(20, 35, 55, 0.08);
+        }
+
+        /* -------------------- 左侧栏 -------------------- */
+        .an_side {
+            position: relative;
+            padding: 38px 28px 34px;
+            color: #e7eef6;
+            background:
+                radial-gradient(circle at 78% 6%, rgba(201, 162, 39, 0.26), transparent 15rem),
+                linear-gradient(168deg, var(--an-navy) 0%, var(--an-navy-deep) 100%);
+            overflow: hidden;
+        }
+
+        .an_side::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            bottom: -90px;
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .an_profile {
+            position: relative;
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .an_avatar-ring {
+            display: inline-block;
+            padding: 4px;
+            border-radius: 50%;
+            background: linear-gradient(150deg, var(--an-gold), rgba(255, 255, 255, 0.28));
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+        }
+
+        .an_avatar {
+            display: block;
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 18%;
+            border: 3px solid var(--an-navy-deep);
+        }
+
+        .an_name {
+            margin: 16px 0 4px;
+            font-size: 33px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-indent: 0.14em;
+            color: #fff;
+        }
+
+        .an_job {
+            margin: 0;
+            color: var(--an-gold-soft);
+            font-size: 13.5px;
+            letter-spacing: 0.08em;
+        }
+
+        .an_profile-tags {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .an_profile-tags span {
+            padding: 2px 11px;
+            border: 1px solid rgba(201, 162, 39, 0.45);
+            border-radius: 999px;
+            color: var(--an-gold-soft);
+            font-size: 11.5px;
+            letter-spacing: 0.04em;
+        }
+
+        .an_side-block {
+            position: relative;
+            margin-top: 26px;
+        }
+
+        .an_side-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 12px;
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+        }
+
+        .an_side-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(201, 162, 39, 0.75), transparent);
+        }
+
+        .an_contact {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .an_contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #cfdae7;
+            word-break: break-all;
+        }
+
+        .an_contact .an_icon {
+            flex: none;
+            width: 16px;
+            height: 16px;
+            color: var(--an-gold);
+        }
+
+        .an_skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .an_skill-list span {
+            padding: 4px 11px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #dfe8f2;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        .an_cert-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .an_cert-list li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #cfdae7;
+            font-size: 12.8px;
+        }
+
+        .an_cert-list .an_icon {
+            flex: none;
+            width: 15px;
+            height: 15px;
+            color: var(--an-gold);
+        }
+
+        /* -------------------- 右侧正文 -------------------- */
+        .an_body {
+            padding: 40px 42px 36px;
+            min-width: 0;
+        }
+
+        .an_section + .an_section {
+            margin-top: 30px;
+        }
+
+        .an_title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 18px;
+            padding-left: 13px;
+            border-left: 4px solid var(--an-gold);
+            color: var(--an-navy);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.3;
+        }
+
+        .an_title .an_icon {
+            width: 19px;
+            height: 19px;
+            color: #a98a1c;
+        }
+
+        .an_title small {
+            margin-left: auto;
+            color: #9aa5b4;
+            font-size: 11.5px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+        }
+
+        /* 时间线条目 */
+        .an_item {
+            position: relative;
+            padding: 0 0 0 20px;
+            border-left: 2px solid var(--an-line);
+        }
+
+        .an_item + .an_item {
+            margin-top: 20px;
+        }
+
+        .an_item::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 7px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--an-paper);
+            border: 2px solid var(--an-gold);
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.14);
+        }
+
+        .an_item-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .an_item-head h3 {
+            margin: 0;
+            color: var(--an-ink);
+            font-size: 15.5px;
+            line-height: 1.5;
+        }
+
+        .an_item-sub {
+            margin: 2px 0 0;
+            color: var(--an-ink-soft);
+            font-size: 13px;
+        }
+
+        .an_time {
+            flex: none;
+            padding: 2px 10px;
+            border: 1px solid var(--an-line);
+            border-radius: 999px;
+            background: #f7f9fc;
+            color: #718096;
+            font-size: 11.5px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .an_item-body {
+            margin: 10px 0 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .an_item-body li {
+            position: relative;
+            padding-left: 16px;
+            color: #495468;
+            font-size: 13.5px;
+            line-height: 1.8;
+        }
+
+        .an_item-body li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.72em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--an-gold);
+        }
+
+        .an_item-body strong {
+            color: var(--an-navy);
+            font-weight: 600;
+        }
+
+        .an_courses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .an_courses span {
+            padding: 3px 10px;
+            border-radius: 5px;
+            background: #f1f5fa;
+            color: #43526a;
+            font-size: 12px;
+        }
+
+        /* 荣誉卡片 */
+        .an_awards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .an_award {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border: 1px solid var(--an-line);
+            border-radius: 10px;
+            background: linear-gradient(120deg, #fcfdff, #f6f8fc);
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .an_award:hover {
+            border-color: rgba(201, 162, 39, 0.55);
+            box-shadow: 0 8px 20px rgba(22, 50, 79, 0.09);
+            transform: translateY(-2px);
+        }
+
+        .an_award-icon {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            color: #8a6d0f;
+            background: rgba(201, 162, 39, 0.14);
+        }
+
+        .an_award-icon .an_icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .an_award-text {
+            min-width: 0;
+        }
+
+        .an_award-text strong {
+            display: block;
+            color: var(--an-ink);
+            font-size: 13.8px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .an_award-text small {
+            color: #7d8a9c;
+            font-size: 11.8px;
+        }
+
+        /* 自我评价 */
+        .an_summary {
+            margin: 0;
+            padding: 16px 18px;
+            border-left: 3px solid rgba(201, 162, 39, 0.7);
+            border-radius: 0 10px 10px 0;
+            background: linear-gradient(110deg, #fbf8ee, #f8fafd 62%);
+            color: #46536a;
+            font-size: 13.6px;
+            line-height: 1.95;
+        }
+
+        .an_summary strong {
+            color: var(--an-navy);
+        }
+
+        /* 页脚 */
+        .an_footer {
+            position: relative;
+            z-index: 1;
+            width: min(1040px, 100%);
+            margin: 16px auto 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #7d8899;
+            font-size: 11.5px;
+            letter-spacing: 0.04em;
+        }
+
+        /* 滚动渐入 */
+        .an_reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .an_reveal.an_show {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 880px) {
+            body {
+                padding: 42px 14px 30px;
+            }
+
+            .an_resume {
+                grid-template-columns: 1fr;
+            }
+
+            .an_side {
+                padding: 32px 24px 28px;
+            }
+
+            .an_body {
+                padding: 30px 24px 30px;
+            }
+
+            .an_item-head {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .an_name {
+                font-size: 28px;
+            }
+
+            .an_avatar {
+                width: 98px;
+                height: 98px;
+            }
+
+            .an_body {
+                padding: 26px 18px;
+            }
+        }
+
+        /* ==================== 打印 / 导出 PDF ==================== */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            body {
+                padding: 0;
+                background: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .an_bg-canvas,
+            .an_back,
+            .an_footer {
+                display: none !important;
+            }
+
+            .an_resume {
+                width: 100%;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .an_reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .an_section {
+                break-inside: avoid;
+            }
+        }
+
+        /* 减少动效偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .an_reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .an_award,
+            .an_back {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 图标符号库 -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="an_i_phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>
+        </symbol>
+        <symbol id="an_i_mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m3 6 9 7 9-7"/>
+        </symbol>
+        <symbol id="an_i_pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+        </symbol>
+        <symbol id="an_i_user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+        </symbol>
+        <symbol id="an_i_cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m2 9 10-5 10 5-10 5Z"/>
+            <path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>
+        </symbol>
+        <symbol id="an_i_code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 7-5 5 5 5"/>
+            <path d="m16 7 5 5-5 5"/>
+            <path d="m13 4-2 16"/>
+        </symbol>
+        <symbol id="an_i_brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+            <path d="M2 13h20"/>
+        </symbol>
+        <symbol id="an_i_trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 4h10v5a5 5 0 0 1-10 0Z"/>
+            <path d="M7 5H4a3 3 0 0 0 3 5"/>
+            <path d="M17 5h3a3 3 0 0 1-3 5"/>
+            <path d="M12 14v4"/>
+            <path d="M8 21h8"/>
+            <path d="M10 18h4"/>
+        </symbol>
+        <symbol id="an_i_star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>
+        </symbol>
+        <symbol id="an_i_book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h7a3 3 0 0 1 3 3v13"/>
+            <path d="M20 4h-4a3 3 0 0 0-3 3v13"/>
+            <path d="M4 4v15h6"/>
+            <path d="M20 4v15h-4"/>
+        </symbol>
+        <symbol id="an_i_target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="12" cy="12" r="1.5"/>
+        </symbol>
+    </svg>
+
+    <canvas id="an_bgCanvas" class="an_bg-canvas" aria-hidden="true"></canvas>
+    <a class="an_back" href="index.html">← 返回首页</a>
+
+    <main class="an_resume" id="an_resume">
+        <!-- ==================== 左侧栏 ==================== -->
+        <aside class="an_side">
+            <div class="an_profile">
+                <div class="an_avatar-ring">
+                    <img class="an_avatar" src="image/an_resume_avatar.jpg" alt="安家成证件照">
+                </div>
+                <h1 class="an_name">安家成</h1>
+                <p class="an_job">求职意向 · Python 工程师</p>
+                <div class="an_profile-tags">
+                    <span>计算机科学与技术</span>
+                    <span>2028 届本科</span>
+                </div>
+            </div>
+
+            <section class="an_side-block">
+                <h2 class="an_side-title">联系方式</h2>
+                <ul class="an_contact">
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_phone"></use></svg>
+                        <span>15633070525</span>
+                    </li>
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_mail"></use></svg>
+                        <span>15633070525@wo.cn</span>
+                    </li>
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_pin"></use></svg>
+                        <span>河北省 · 石家庄市</span>
+                    </li>
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_user"></use></svg>
+                        <span>男 · 2006.06</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="an_side-block">
+                <h2 class="an_side-title">技能方向</h2>
+                <div class="an_skill-list">
+                    <span>Python</span>
+                    <span>C / C++</span>
+                    <span>SQL</span>
+                    <span>MySQL</span>
+                    <span>数据结构与算法</span>
+                    <span>Web 系统开发</span>
+                    <span>数据库原理</span>
+                    <span>计算机网络</span>
+                </div>
+            </section>
+
+            <section class="an_side-block">
+                <h2 class="an_side-title">证书</h2>
+                <ul class="an_cert-list">
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_book"></use></svg>
+                        <span>大学英语四级（CET-4）</span>
+                    </li>
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_book"></use></svg>
+                        <span>大学英语六级（CET-6）</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="an_side-block">
+                <h2 class="an_side-title">求职方向</h2>
+                <ul class="an_cert-list">
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_target"></use></svg>
+                        <span>Python 后端开发 / 数据处理</span>
+                    </li>
+                    <li>
+                        <svg class="an_icon" aria-hidden="true"><use href="#an_i_target"></use></svg>
+                        <span>数据库开发与数据治理</span>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+
+        <!-- ==================== 右侧正文 ==================== -->
+        <section class="an_body">
+            <section class="an_section an_reveal">
+                <h2 class="an_title">
+                    <svg class="an_icon" aria-hidden="true"><use href="#an_i_cap"></use></svg>
+                    教育经历
+                    <small>EDUCATION</small>
+                </h2>
+                <article class="an_item">
+                    <div class="an_item-head">
+                        <div>
+                            <h3>大连东软信息学院</h3>
+                            <p class="an_item-sub">计算机科学与技术 · 本科</p>
+                        </div>
+                        <span class="an_time">2024.09 — 2028.06</span>
+                    </div>
+                    <div class="an_courses">
+                        <span>C 语言</span>
+                        <span>数据结构</span>
+                        <span>数据库原理</span>
+                        <span>Web 系统开发</span>
+                        <span>Python 语言</span>
+                        <span>软件工程</span>
+                        <span>计算机网络</span>
+                        <span>计算机操作系统</span>
+                        <span>计算机组成原理</span>
+                    </div>
+                </article>
+            </section>
+
+            <section class="an_section an_reveal">
+                <h2 class="an_title">
+                    <svg class="an_icon" aria-hidden="true"><use href="#an_i_code"></use></svg>
+                    校内经历
+                    <small>CAMPUS</small>
+                </h2>
+                <article class="an_item">
+                    <div class="an_item-head">
+                        <div>
+                            <h3>ACM 社团 · 社员</h3>
+                            <p class="an_item-sub">算法训练与竞赛</p>
+                        </div>
+                        <span class="an_time">2024.10 — 至今</span>
+                    </div>
+                    <ul class="an_item-body">
+                        <li>系统学习并掌握常用数据结构（<strong>链表、树、图</strong>）与核心算法（动态规划、贪心、搜索、排序等），具备扎实的算法基础。</li>
+                        <li>日常在 LeetCode、洛谷等主流算法平台刷题训练，保持代码手感，锻炼逻辑思维与代码调试能力。</li>
+                        <li>将社团所学算法知识应用于实际竞赛，代表学校参加<strong>蓝桥杯程序设计大赛</strong>，获 C++ 组省级二等奖。</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="an_section an_reveal">
+                <h2 class="an_title">
+                    <svg class="an_icon" aria-hidden="true"><use href="#an_i_brief"></use></svg>
+                    社会实践
+                    <small>PRACTICE</small>
+                </h2>
+                <article class="an_item">
+                    <div class="an_item-head">
+                        <div>
+                            <h3>公司学习 · 数据库整理</h3>
+                            <p class="an_item-sub">河北地质大学智慧校园项目 · 数据治理</p>
+                        </div>
+                        <span class="an_time">2025.07 — 2025.08</span>
+                    </div>
+                    <ul class="an_item-body">
+                        <li>参加数据库 SQL 使用培训，参与「河北地质大学智慧校园项目」数据治理工作，运用 <strong>SQL</strong> 负责数据加工。</li>
+                        <li>熟悉智能填报工具的使用，测试其是否存在 bug 并反馈，指导培训教师线下数据填报及业务部门老师审核。</li>
+                        <li>对收集的教师线下数据进行审核分类，处理空数据与无效数据，将有效数据提交各业务部门老师审核。</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="an_section an_reveal">
+                <h2 class="an_title">
+                    <svg class="an_icon" aria-hidden="true"><use href="#an_i_trophy"></use></svg>
+                    荣誉奖励
+                    <small>HONORS</small>
+                </h2>
+                <div class="an_awards">
+                    <div class="an_award">
+                        <span class="an_award-icon">
+                            <svg class="an_icon" aria-hidden="true"><use href="#an_i_trophy"></use></svg>
+                        </span>
+                        <div class="an_award-text">
+                            <strong>蓝桥杯程序设计大赛（C++ 组）省级二等奖</strong>
+                            <small>算法与程序设计类竞赛</small>
+                        </div>
+                    </div>
+                    <div class="an_award">
+                        <span class="an_award-icon">
+                            <svg class="an_icon" aria-hidden="true"><use href="#an_i_star"></use></svg>
+                        </span>
+                        <div class="an_award-text">
+                            <strong>第四届「BETT 杯」全国大学生英语词汇大赛 全国二等奖</strong>
+                            <small>英语词汇与综合应用</small>
+                        </div>
+                    </div>
+                    <div class="an_award">
+                        <span class="an_award-icon">
+                            <svg class="an_icon" aria-hidden="true"><use href="#an_i_star"></use></svg>
+                        </span>
+                        <div class="an_award-text">
+                            <strong>第二届「中促杯」全国大学生英语词汇能力挑战赛 三等奖</strong>
+                            <small>英语词汇能力</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="an_section an_reveal">
+                <h2 class="an_title">
+                    <svg class="an_icon" aria-hidden="true"><use href="#an_i_user"></use></svg>
+                    自我评价
+                    <small>ABOUT ME</small>
+                </h2>
+                <p class="an_summary">
+                    计算机科学与技术专业本科在读，具备<strong>扎实的数据结构与算法基础</strong>，习惯用刷题与竞赛打磨代码能力，
+                    曾获蓝桥杯 C++ 组省级二等奖。参与过智慧校园项目的数据治理，熟悉 <strong>SQL 数据加工、清洗与审核</strong>流程，
+                    做事细致、有耐心。英语通过四六级，能阅读英文技术文档。希望在 Python 后端与数据处理方向持续深耕，
+                    在真实业务中把基础能力转化为稳定的工程产出。
+                </p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="an_footer">
+        <span>安家成 · 个人简历</span>
+        <span>更新于 2026-11 · 可直接 Ctrl + P 打印为 A4 / PDF</span>
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* ==================== Canvas 粒子背景 ==================== */
+            var an_canvas = document.getElementById("an_bgCanvas");
+            var an_ctx = an_canvas.getContext("2d");
+            var an_reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var an_particles = [];
+            var an_width = 0;
+            var an_height = 0;
+            var an_dpr = 1;
+            var an_rafId = 0;
+            var an_mouse = { x: -9999, y: -9999 };
+            var an_linkDist = 132;
+            var an_mouseDist = 170;
+
+            function an_resizeCanvas() {
+                an_dpr = Math.min(window.devicePixelRatio || 1, 2);
+                an_width = window.innerWidth;
+                an_height = window.innerHeight;
+                an_canvas.width = Math.floor(an_width * an_dpr);
+                an_canvas.height = Math.floor(an_height * an_dpr);
+                an_canvas.style.width = an_width + "px";
+                an_canvas.style.height = an_height + "px";
+                an_ctx.setTransform(an_dpr, 0, 0, an_dpr, 0, 0);
+                an_buildParticles();
+            }
+
+            function an_buildParticles() {
+                // 粒子数量随屏幕面积自适应，移动端更少
+                var an_count = Math.round((an_width * an_height) / 19000);
+                an_count = Math.max(28, Math.min(an_count, 96));
+                an_particles = [];
+                for (var an_i = 0; an_i < an_count; an_i++) {
+                    an_particles.push({
+                        x: Math.random() * an_width,
+                        y: Math.random() * an_height,
+                        vx: (Math.random() - 0.5) * 0.34,
+                        vy: (Math.random() - 0.5) * 0.34,
+                        r: Math.random() * 1.7 + 0.9,
+                        gold: Math.random() < 0.26
+                    });
+                }
+            }
+
+            function an_step() {
+                an_ctx.clearRect(0, 0, an_width, an_height);
+
+                for (var an_i = 0; an_i < an_particles.length; an_i++) {
+                    var an_p = an_particles[an_i];
+                    an_p.x += an_p.vx;
+                    an_p.y += an_p.vy;
+
+                    if (an_p.x < -20) an_p.x = an_width + 20;
+                    if (an_p.x > an_width + 20) an_p.x = -20;
+                    if (an_p.y < -20) an_p.y = an_height + 20;
+                    if (an_p.y > an_height + 20) an_p.y = -20;
+
+                    // 鼠标轻微扰动
+                    var an_dx = an_p.x - an_mouse.x;
+                    var an_dy = an_p.y - an_mouse.y;
+                    var an_dm = Math.sqrt(an_dx * an_dx + an_dy * an_dy);
+                    if (an_dm < an_mouseDist && an_dm > 0.1) {
+                        var an_force = (an_mouseDist - an_dm) / an_mouseDist * 0.22;
+                        an_p.x += (an_dx / an_dm) * an_force;
+                        an_p.y += (an_dy / an_dm) * an_force;
+                    }
+                }
+
+                // 粒子之间的连线
+                for (var an_a = 0; an_a < an_particles.length; an_a++) {
+                    var an_pa = an_particles[an_a];
+                    for (var an_b = an_a + 1; an_b < an_particles.length; an_b++) {
+                        var an_pb = an_particles[an_b];
+                        var an_lx = an_pa.x - an_pb.x;
+                        var an_ly = an_pa.y - an_pb.y;
+                        var an_len = Math.sqrt(an_lx * an_lx + an_ly * an_ly);
+                        if (an_len < an_linkDist) {
+                            var an_alpha = (1 - an_len / an_linkDist) * 0.32;
+                            an_ctx.strokeStyle = (an_pa.gold || an_pb.gold)
+                                ? "rgba(176, 141, 42, " + an_alpha + ")"
+                                : "rgba(28, 58, 92, " + an_alpha + ")";
+                            an_ctx.lineWidth = 0.8;
+                            an_ctx.beginPath();
+                            an_ctx.moveTo(an_pa.x, an_pa.y);
+                            an_ctx.lineTo(an_pb.x, an_pb.y);
+                            an_ctx.stroke();
+                        }
+                    }
+                }
+
+                // 粒子本体
+                for (var an_k = 0; an_k < an_particles.length; an_k++) {
+                    var an_dot = an_particles[an_k];
+                    an_ctx.beginPath();
+                    an_ctx.arc(an_dot.x, an_dot.y, an_dot.r, 0, Math.PI * 2);
+                    an_ctx.fillStyle = an_dot.gold
+                        ? "rgba(176, 141, 42, 0.62)"
+                        : "rgba(28, 58, 92, 0.42)";
+                    an_ctx.fill();
+                }
+
+                an_rafId = window.requestAnimationFrame(an_step);
+            }
+
+            function an_start() {
+                window.cancelAnimationFrame(an_rafId);
+                if (an_reduce) {
+                    an_drawStatic();
+                    return;
+                }
+                an_rafId = window.requestAnimationFrame(an_step);
+            }
+
+            // 减少动效时只画一帧静态粒子，避免闪烁
+            function an_drawStatic() {
+                an_ctx.clearRect(0, 0, an_width, an_height);
+                for (var an_i = 0; an_i < an_particles.length; an_i++) {
+                    var an_p = an_particles[an_i];
+                    an_ctx.beginPath();
+                    an_ctx.arc(an_p.x, an_p.y, an_p.r, 0, Math.PI * 2);
+                    an_ctx.fillStyle = an_p.gold ? "rgba(176, 141, 42, 0.5)" : "rgba(28, 58, 92, 0.35)";
+                    an_ctx.fill();
+                }
+            }
+
+            an_resizeCanvas();
+            an_start();
+
+            window.addEventListener("resize", function () {
+                an_resizeCanvas();
+                if (an_reduce) an_drawStatic();
+            });
+
+            window.addEventListener("pointermove", function (an_event) {
+                an_mouse.x = an_event.clientX;
+                an_mouse.y = an_event.clientY;
+            });
+
+            window.addEventListener("pointerleave", function () {
+                an_mouse.x = -9999;
+                an_mouse.y = -9999;
+            });
+
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden) {
+                    window.cancelAnimationFrame(an_rafId);
+                } else {
+                    an_start();
+                }
+            });
+
+            /* ==================== 滚动渐入 ==================== */
+            var an_reveals = document.querySelectorAll(".an_reveal");
+            if ("IntersectionObserver" in window && !an_reduce) {
+                var an_observer = new IntersectionObserver(function (an_entries) {
+                    an_entries.forEach(function (an_entry) {
+                        if (an_entry.isIntersecting) {
+                            an_entry.target.classList.add("an_show");
+                            an_observer.unobserve(an_entry.target);
+                        }
+                    });
+                }, { threshold: 0.16 });
+
+                an_reveals.forEach(function (an_el) {
+                    an_observer.observe(an_el);
+                });
+            } else {
+                an_reveals.forEach(function (an_el) {
+                    an_el.classList.add("an_show");
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

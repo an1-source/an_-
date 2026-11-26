@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<!-- 安家成 | 日期：2026-11-26 | 模型：DeepSeek-V4.1-Flash | 功能：接口与 AI 项目介绍页（真实截图 + 功能说明 + 项目入口） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="安家成的接口与 AI 项目介绍：AI 聊天、RAG 知识库、商业评论情感分析、接口调用实践、Supabase 新闻系统。">
+    <title>接口与 AI 项目 | 安家成作品集</title>
+    <style>
+        :root {
+            --an-ink: #232a35;
+            --an-muted: #6d7583;
+            --an-paper: #fffdf8;
+            --an-bg: #f5f1e8;
+            --an-orange: #e0654a;
+            --an-orange-dark: #bd4a31;
+            --an-navy: #16324f;
+            --an-navy-deep: #0c2033;
+            --an-gold: #c9a227;
+            --an-gold-soft: #e8d59a;
+            --an-line: #e7ddcb;
+            --an-shadow: 0 20px 45px rgba(78, 55, 31, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--an-ink);
+            background: var(--an-bg);
+            font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        .an_shell {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 8% 2%, rgba(224, 101, 74, 0.12), transparent 28rem),
+                radial-gradient(circle at 96% 4%, rgba(22, 50, 79, 0.12), transparent 30rem),
+                linear-gradient(135deg, #fffdf8 0%, #f7f0e3 60%, #f1e5d2 100%);
+        }
+
+        /* ==================== 页头 ==================== */
+        .an_header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 253, 248, 0.86);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--an-line);
+        }
+
+        .an_header-inner {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 14px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .an_back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border: 1px solid var(--an-line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--an-navy);
+            font-size: 12.5px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .an_back:hover {
+            border-color: var(--an-orange);
+            color: var(--an-orange-dark);
+            transform: translateX(-2px);
+        }
+
+        .an_brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .an_brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            border-radius: 11px 11px 11px 3px;
+            background: var(--an-navy);
+            box-shadow: 3px 3px 0 rgba(201, 162, 39, 0.35);
+        }
+
+        .an_brand small {
+            display: block;
+            color: var(--an-muted);
+            font-size: 10.5px;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+        }
+
+        .an_nav a {
+            padding: 7px 13px;
+            border-radius: 999px;
+            color: #4d5460;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .an_nav a:hover {
+            color: var(--an-orange-dark);
+            background: rgba(224, 101, 74, 0.08);
+        }
+
+        /* ==================== Hero ==================== */
+        .an_hero {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 62px 0 34px;
+        }
+
+        .an_eyebrow {
+            margin: 0 0 12px;
+            color: var(--an-orange-dark);
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+        }
+
+        .an_hero h1 {
+            margin: 0 0 16px;
+            font-family: Georgia, "Songti SC", "SimSun", serif;
+            font-size: clamp(34px, 4.6vw, 54px);
+            line-height: 1.15;
+        }
+
+        .an_hero h1 span {
+            color: var(--an-orange);
+        }
+
+        .an_hero-copy {
+            max-width: 46em;
+            margin-bottom: 18px;
+            color: var(--an-muted);
+            font-size: 15px;
+        }
+
+        .an_notice {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px dashed rgba(201, 162, 39, 0.7);
+            border-radius: 10px;
+            background: rgba(201, 162, 39, 0.09);
+            color: #7a6214;
+            font-size: 12.5px;
+        }
+
+        /* ==================== 项目区块 ==================== */
+        .an_projects {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 10px 0 70px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .an_project {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 0;
+            border: 1px solid var(--an-line);
+            border-radius: 18px;
+            background: var(--an-paper);
+            box-shadow: var(--an-shadow);
+            overflow: hidden;
+        }
+
+        .an_project:nth-child(even) .an_shots {
+            order: 2;
+        }
+
+        .an_shots {
+            padding: 22px;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(22, 50, 79, 0.08), transparent 18rem),
+                #f4efe4;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .an_shot {
+            display: block;
+            width: 100%;
+            border: 1px solid rgba(22, 50, 79, 0.12);
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 12px 26px rgba(43, 33, 20, 0.14);
+            cursor: zoom-in;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .an_shot:hover {
+            transform: translateY(-3px) scale(1.008);
+            box-shadow: 0 18px 34px rgba(43, 33, 20, 0.2);
+        }
+
+        .an_shot-cap {
+            margin: -6px 2px 0;
+            color: #8a8375;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+        }
+
+        .an_info {
+            padding: 30px 32px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .an_project-no {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--an-orange);
+            font-family: Georgia, serif;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+        }
+
+        .an_project-no::after {
+            content: "";
+            width: 42px;
+            height: 1px;
+            background: var(--an-line);
+        }
+
+        .an_info h2 {
+            margin: 8px 0 6px;
+            color: var(--an-navy);
+            font-size: 23px;
+            line-height: 1.35;
+        }
+
+        .an_info-sub {
+            margin-bottom: 14px;
+            color: var(--an-muted);
+            font-size: 12.5px;
+        }
+
+        .an_desc {
+            margin: 0 0 14px;
+            color: #46505f;
+            font-size: 13.8px;
+            line-height: 1.85;
+        }
+
+        .an_points {
+            margin: 0 0 16px;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .an_points li {
+            position: relative;
+            padding-left: 15px;
+            color: #4c5766;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .an_points li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.68em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--an-gold);
+        }
+
+        .an_tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .an_tags span {
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: #f1f5fa;
+            color: #43526a;
+            font-size: 11.5px;
+        }
+
+        .an_actions {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .an_btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 38px;
+            padding: 0 17px;
+            border: 1px solid var(--an-navy);
+            border-radius: 7px;
+            background: var(--an-navy);
+            color: #fff;
+            font-size: 12.8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .an_btn:hover {
+            background: var(--an-navy-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(22, 50, 79, 0.22);
+        }
+
+        .an_btn-ghost {
+            border-color: var(--an-line);
+            background: transparent;
+            color: var(--an-navy);
+        }
+
+        .an_btn-ghost:hover {
+            background: #fffaf1;
+            border-color: var(--an-orange);
+            color: var(--an-orange-dark);
+            box-shadow: none;
+        }
+
+        .an_hint {
+            margin: 10px 0 0;
+            padding: 8px 12px;
+            border-left: 2px solid var(--an-gold);
+            background: #fbf8ee;
+            color: #7a7159;
+            font-size: 11.8px;
+            line-height: 1.7;
+        }
+
+        .an_hint code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(22, 50, 79, 0.08);
+            color: var(--an-navy);
+            font-family: Consolas, monospace;
+            font-size: 11px;
+        }
+
+        /* ==================== 页脚 ==================== */
+        .an_footer {
+            padding: 22px 20px;
+            color: var(--an-muted);
+            background: var(--an-paper);
+            border-top: 1px solid var(--an-line);
+            text-align: center;
+            font-size: 12.5px;
+        }
+
+        /* ==================== 灯箱 ==================== */
+        .an_lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            background: rgba(12, 20, 32, 0.82);
+            backdrop-filter: blur(6px);
+        }
+
+        .an_lightbox.an_open {
+            display: flex;
+        }
+
+        .an_lightbox img {
+            max-width: 100%;
+            max-height: 88vh;
+            border-radius: 10px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+        }
+
+        .an_lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .an_lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 渐入 */
+        .an_reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .an_reveal.an_show {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 900px) {
+            .an_project {
+                grid-template-columns: 1fr;
+            }
+
+            .an_project:nth-child(even) .an_shots {
+                order: 0;
+            }
+
+            .an_info {
+                padding: 24px 22px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .an_header-inner {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .an_nav {
+                display: none;
+            }
+
+            .an_hero {
+                padding-top: 44px;
+            }
+
+            .an_shots {
+                padding: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .an_reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="an_shell">
+        <header class="an_header">
+            <div class="an_header-inner">
+                <a class="an_back" href="index.html">← 返回首页</a>
+                <a class="an_brand" href="index.html" aria-label="安家成作品集首页">
+                    <span class="an_brand-mark">安</span>
+                    <span>
+                        接口与 AI 项目
+                        <small>API &amp; AI PROJECTS</small>
+                    </span>
+                </a>
+                <nav class="an_nav" aria-label="页面导航">
+                    <a href="#an_p1">AI 聊天</a>
+                    <a href="#an_p2">RAG 知识库</a>
+                    <a href="#an_p3">评论分析</a>
+                    <a href="#an_p4">接口实践</a>
+                    <a href="#an_p5">Supabase</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="an_hero">
+            <p class="an_eyebrow">PROJECT SHOWCASE · 2026</p>
+            <h1>依赖接口的<br><span>五个项目</span></h1>
+            <p class="an_hero-copy">
+                这些页面需要请求远程接口、调用大模型或访问 Supabase，因此不放在静态作品首页。
+                每一组都附上真实运行截图、功能说明与技术要点，点击截图可以放大查看。
+            </p>
+            <span class="an_notice">
+                ⚠ 提示：本页项目依赖网络接口或本地服务，离线打开时可能无法正常工作；Supabase 项目需要先启动本地前端。
+            </span>
+        </section>
+
+        <main class="an_projects">
+            <!-- ============ 01 AI 聊天 ============ -->
+            <article class="an_project an_reveal" id="an_p1">
+                <div class="an_shots">
+                    <img class="an_shot" src="image/projects/an_shot_chat.jpg" alt="AI 聊天页面：用户提问与模型回答" data-an-zoom>
+                    <p class="an_shot-cap">图 1 · 真实对话：提问「用一句话介绍你自己」后的模型回答</p>
+                </div>
+                <div class="an_info">
+                    <span class="an_project-no">01 / CHAT</span>
+                    <h2>AI 聊天</h2>
+                    <p class="an_info-sub">chat.html · 原生 HTML / CSS / JavaScript</p>
+                    <p class="an_desc">
+                        直接调用 OpenAI 兼容接口的多轮对话页面。接口地址、密钥与模型都可在页面内配置并保存到浏览器，
+                        发送与返回的完整数据会打印在控制台，方便观察一次请求的全过程。
+                    </p>
+                    <ul class="an_points">
+                        <li>模型：<strong>deepseek-v4.1-flash</strong>（baiyulabs `https://api.baiyulabs.com/v1`）</li>
+                        <li>支持多轮上下文、回车发送、自动滚动与打字动画</li>
+                        <li>控制台输出：请求体、HTTP 状态、耗时、原始响应与解析结果</li>
+                    </ul>
+                    <div class="an_tags">
+                        <span>fetch</span>
+                        <span>OpenAI 兼容</span>
+                        <span>多轮对话</span>
+                        <span>控制台调试</span>
+                    </div>
+                    <div class="an_actions">
+                        <a class="an_btn" href="chat.html">打开项目 →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 02 RAG 知识库 ============ -->
+            <article class="an_project an_reveal" id="an_p2">
+                <div class="an_shots">
+                    <img class="an_shot" src="image/projects/an_shot_kb_upload.png" alt="RAG 知识库上传页面：文件卡片与切分统计" data-an-zoom>
+                    <p class="an_shot-cap">图 2 · 知识库上传：2 个文件被切成 35 个片段</p>
+                    <img class="an_shot" src="image/projects/an_shot_kb_chat.png" alt="RAG 知识库问答页面：已载入知识库的提问界面" data-an-zoom>
+                    <p class="an_shot-cap">图 3 · 知识库问答：BM25 检索 Top-3 后交给大模型作答</p>
+                </div>
+                <div class="an_info">
+                    <span class="an_project-no">02 / RAG</span>
+                    <h2>RAG 知识库客服</h2>
+                    <p class="an_info-sub">kb-upload.html + kb-chat.html</p>
+                    <p class="an_desc">
+                        上传本地 TXT / MD 文件后自动按段落切分成片段，存进浏览器本地；提问时用 BM25 算法检索最相关的
+                        3 个片段拼进提示词，再让大模型基于资料回答，并附上引用来源。
+                    </p>
+                    <ul class="an_points">
+                        <li>切分：段落优先 + 长段落按句子二次切分，带重叠避免语义割裂</li>
+                        <li>检索：中文单字 / 双字 + 英文分词，IDF 加权，Top-3 片段</li>
+                        <li>回答附引用来源，检索与拼装过程全部输出到控制台</li>
+                    </ul>
+                    <div class="an_tags">
+                        <span>BM25</span>
+                        <span>文档切分</span>
+                        <span>localStorage</span>
+                        <span>引用溯源</span>
+                    </div>
+                    <div class="an_actions">
+                        <a class="an_btn" href="kb-upload.html">上传知识库 →</a>
+                        <a class="an_btn an_btn-ghost" href="kb-chat.html">开始问答</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 03 商业评论分析 ============ -->
+            <article class="an_project an_reveal" id="an_p3">
+                <div class="an_shots">
+                    <img class="an_shot" src="image/projects/an_shot_review.jpg" alt="商业评论情感分析：统计卡片与好评中评差评饼图" data-an-zoom>
+                    <p class="an_shot-cap">图 4 · 20 条评论真实分析结果：好评 12 / 中评 3 / 差评 5</p>
+                </div>
+                <div class="an_info">
+                    <span class="an_project-no">03 / SENTIMENT</span>
+                    <h2>商业评论情感分析</h2>
+                    <p class="an_info-sub">review-analysis.html · Excel + LLM + ECharts</p>
+                    <p class="an_desc">
+                        上传包含商业评论的 Excel 文件，前端解析出每条评论后分批发送给大模型，判断好评 / 中评 / 差评、
+                        打分并挑出有价值的精选评论，最后用饼图展示情感分布。
+                    </p>
+                    <ul class="an_points">
+                        <li>SheetJS 本地解析 .xlsx / .csv，自动识别表头（中英文列名）</li>
+                        <li>每 8 条一批调用模型，返回严格 JSON，解析失败自动重试一次</li>
+                        <li>ECharts 环形饼图 + 统计卡 + 精选评论卡片，可下载 Excel 模板</li>
+                    </ul>
+                    <div class="an_tags">
+                        <span>SheetJS</span>
+                        <span>LLM 分类</span>
+                        <span>ECharts</span>
+                        <span>批量处理</span>
+                    </div>
+                    <div class="an_actions">
+                        <a class="an_btn" href="review-analysis.html">打开项目 →</a>
+                        <a class="an_btn an_btn-ghost" href="商业评论数据1-生鲜电商.xlsx">示例数据</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 04 接口实践 ============ -->
+            <article class="an_project an_reveal" id="an_p4">
+                <div class="an_shots">
+                    <img class="an_shot" src="image/projects/an_shot_api_list.png" alt="商品列表页面：dummyjson 数据渲染的卡片网格" data-an-zoom>
+                    <p class="an_shot-cap">图 5 · 商品列表：fetch dummyjson 后渲染的卡片网格</p>
+                    <img class="an_shot" src="image/projects/an_shot_api_tool.png" alt="API 接口测试工具页面" data-an-zoom>
+                    <p class="an_shot-cap">图 6 · 接口测试工具：自定义 URL / Headers / Body 并查看响应</p>
+                </div>
+                <div class="an_info">
+                    <span class="an_project-no">04 / FETCH &amp; CORS</span>
+                    <h2>接口调用实践</h2>
+                    <p class="an_info-sub">17-2.html · 17-3.html · 17-3-detail.html · 17-4.html</p>
+                    <p class="an_desc">
+                        一组围绕远程接口的练习：用 fetch 请求开放 CORS 的公共 API，完成列表与详情的数据联动，
+                        并做一个可自定义请求方法与参数的接口测试工具。
+                    </p>
+                    <ul class="an_points">
+                        <li>列表 → 详情：URL 参数传 id，详情页再次请求并渲染多图与折扣价</li>
+                        <li>API 测试工具：GET / POST / PUT / DELETE，展示状态码、耗时与响应头</li>
+                        <li>错误提示覆盖网络失败、CORS 拦截与 4xx / 5xx</li>
+                    </ul>
+                    <div class="an_tags">
+                        <span>fetch</span>
+                        <span>CORS</span>
+                        <span>dummyjson</span>
+                        <span>JSONPlaceholder</span>
+                    </div>
+                    <div class="an_actions">
+                        <a class="an_btn" href="17-3.html">商品列表 →</a>
+                        <a class="an_btn an_btn-ghost" href="17-4.html">接口测试工具</a>
+                        <a class="an_btn an_btn-ghost" href="17-2.html">fetch 基础</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 05 Supabase ============ -->
+            <article class="an_project an_reveal" id="an_p5">
+                <div class="an_shots">
+                    <img class="an_shot" src="image/projects/an_shot_news.png" alt="Supabase 新闻列表页面：头条、排行与新闻卡片" data-an-zoom>
+                    <p class="an_shot-cap">图 7 · 新闻列表：数据来自 Supabase Postgres（20 条）</p>
+                    <img class="an_shot" src="image/projects/an_shot_supabase_chat.jpg" alt="Supabase Edge Function AI 聊天页面" data-an-zoom>
+                    <p class="an_shot-cap">图 8 · AI 聊天：经 Edge Function 转发大模型请求</p>
+                </div>
+                <div class="an_info">
+                    <span class="an_project-no">05 / SUPABASE</span>
+                    <h2>Supabase 新闻 + AI 聊天</h2>
+                    <p class="an_info-sub">frontend/ · React + Vite + TypeScript</p>
+                    <p class="an_desc">
+                        一个完整的前后端分离示例：新闻数据存放在 Supabase Postgres，通过行级安全（RLS）开放只读；
+                        AI 聊天的模型密钥保存在 Edge Function 里，浏览器只调用函数，不接触密钥。
+                    </p>
+                    <ul class="an_points">
+                        <li>数据表 an_news：20 条新闻，8 个分类，3 条置顶，RLS 仅允许 SELECT</li>
+                        <li>Edge Function <strong>ai-chat</strong>：校验参数 → 调模型 → 写入 an_chat_logs 日志表</li>
+                        <li>页面：新闻列表（筛选 / 搜索 / 排行 / 详情弹窗）与聊天页（历史记录、打字动画）</li>
+                    </ul>
+                    <div class="an_tags">
+                        <span>Supabase</span>
+                        <span>Postgres + RLS</span>
+                        <span>Edge Function</span>
+                        <span>React 19</span>
+                    </div>
+                    <div class="an_actions">
+                        <a class="an_btn" href="http://localhost:5173/" target="_blank" rel="noopener">打开新闻页 →</a>
+                        <a class="an_btn an_btn-ghost" href="http://localhost:5173/chat" target="_blank" rel="noopener">打开聊天页</a>
+                    </div>
+                    <p class="an_hint">
+                        需要在本地启动：在 <code>frontend</code> 目录执行 <code>npm install</code> 后运行 <code>npm run dev</code>，
+                        默认地址 <code>http://localhost:5173/</code>。数据库结构见根目录 <code>database.md</code>。
+                    </p>
+                </div>
+            </article>
+        </main>
+
+        <footer class="an_footer">
+            安家成 · 《高级网页设计》 · 接口与 AI 项目 5 组 · 更新于 2026-11
+        </footer>
+    </div>
+
+    <!-- 图片放大 -->
+    <div class="an_lightbox" id="an_lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+        <button class="an_lightbox-close" id="an_lightboxClose" type="button" aria-label="关闭">×</button>
+        <img id="an_lightboxImg" src="" alt="项目截图大图">
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var an_lightbox = document.getElementById("an_lightbox");
+            var an_lightboxImg = document.getElementById("an_lightboxImg");
+            var an_lightboxClose = document.getElementById("an_lightboxClose");
+            var an_shots = document.querySelectorAll("[data-an-zoom]");
+            var an_reveals = document.querySelectorAll(".an_reveal");
+            var an_reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            // 点击截图放大
+            an_shots.forEach(function (an_img) {
+                an_img.addEventListener("click", function () {
+                    an_lightboxImg.src = an_img.getAttribute("src");
+                    an_lightboxImg.alt = an_img.getAttribute("alt") || "项目截图";
+                    an_lightbox.classList.add("an_open");
+                });
+            });
+
+            function an_closeLightbox() {
+                an_lightbox.classList.remove("an_open");
+                an_lightboxImg.src = "";
+            }
+
+            an_lightboxClose.addEventListener("click", an_closeLightbox);
+            an_lightbox.addEventListener("click", function (an_event) {
+                if (an_event.target === an_lightbox) an_closeLightbox();
+            });
+            document.addEventListener("keydown", function (an_event) {
+                if (an_event.key === "Escape") an_closeLightbox();
+            });
+
+            // 滚动渐入
+            if ("IntersectionObserver" in window && !an_reduce) {
+                var an_observer = new IntersectionObserver(function (an_entries) {
+                    an_entries.forEach(function (an_entry) {
+                        if (an_entry.isIntersecting) {
+                            an_entry.target.classList.add("an_show");
+                            an_observer.unobserve(an_entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                an_reveals.forEach(function (an_el) {
+                    an_observer.observe(an_el);
+                });
+            } else {
+                an_reveals.forEach(function (an_el) {
+                    an_el.classList.add("an_show");
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

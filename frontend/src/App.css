@@ -60,6 +60,33 @@
   letter-spacing: 0.12em;
 }
 
+.an_nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.an_nav-link {
+  padding: 7px 15px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #4d5260;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.18s;
+}
+
+.an_nav-link:hover {
+  color: var(--an-accent-dark);
+  background: rgba(210, 74, 47, 0.07);
+}
+
+.an_nav-link.an_active {
+  background: var(--an-blue);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(29, 53, 87, 0.22);
+}
+
 .an_header-tools {
   display: flex;
   align-items: center;

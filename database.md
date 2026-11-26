@@ -135,3 +135,74 @@ from public.an_news
 order by published_at desc
 limit 5;
 ```
+
+## 7. AI 聊天：Edge Function `ai-chat`
+
+LLM 调用全部放在 Supabase Edge Function 内，前端只调用函数，不接触 API Key。
+
+| 项目 | 值 |
+| --- | --- |
+| 函数名 | `ai-chat`（version 1，ACTIVE，`verify_jwt = true`） |
+| 调用地址 | `https://jnzigrtvrvlvrqcunqdq.supabase.co/functions/v1/ai-chat` |
+| 方法 | `POST`，需携带 `apikey` 头（publishable key 或 legacy anon JWT 均可） |
+| 请求体 | `{ "session_id": "uuid", "messages": [{"role":"user","content":"..."}] }` |
+| 返回 | `{ code: 0, msg: "ok", data: { session_id, reply, model, usage, latency_ms } }` |
+| 上游模型 | `deepseek-v4.1-flash`（`https://api.baiyulabs.com/v1`） |
+
+函数内置默认值，可用 `supabase secrets set` 覆盖：
+
+```
+LLM_API_BASE    默认 https://api.baiyulabs.com/v1
+LLM_API_KEY     默认已写入函数代码（课程演示用，生产环境请改为 secret）
+LLM_MODEL       默认 deepseek-v4.1-flash
+LLM_SYSTEM_PROMPT  默认「你是一个中文 AI 助手…」
+```
+
+> 说明：题目给的 curl 指向 `https://api.siliconflow.cn/v1` + `deepseek-ai/DeepSeek-V4-Flash`，
+> 但实测该 key 调硅基流动返回 **401**，而同一 key 调 `api.baiyulabs.com/v1` 正常返回 200。
+> 因此函数默认走 baiyulabs + `deepseek-v4.1-flash`；若以后拿到可用的硅基流动 key，
+> 只需设置 `LLM_API_BASE` 与 `LLM_MODEL` 两个 secret 即可切换，无需改代码。
+
+函数行为：
+
+- 校验 messages（1~20 条、role 合法、总字数 ≤ 8000）；
+- 自动附加 system 提示，`temperature 0.7`、`max_tokens 1024`、超时 60s；
+- 上游失败返回 `{ code: 502 }`，参数错误返回 `{ code: 400 }`，均为 HTTP 200 信封；
+- 每次成功问答以 `service_role` 写入 `public.an_chat_logs`。
+
+### 聊天日志表 `public.an_chat_logs`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | bigint identity PK | 自增编号 |
+| `session_id` | text | 前端生成的会话编号 |
+| `role` | text | `user` / `assistant`（check 约束） |
+| `content` | text | 消息内容 |
+| `model` | text | 实际模型标识 |
+| `latency_ms` | integer | 上游耗时（毫秒） |
+| `total_tokens` | integer | 本次调用总 token |
+| `created_at` | timestamptz | 写入时间 |
+
+- 已启用 RLS，**且没有任何策略**：匿名/登录用户都不能读写，只有 Edge Function 的
+  `service_role` 能写入；
+- 索引：`an_chat_logs_session_idx (session_id, created_at)`。
+
+### 前端接入
+
+- 客户端封装：[frontend/src/lib/chat.ts](../frontend/src/lib/chat.ts)，使用
+  `supabase.functions.invoke('ai-chat', { body })`；
+- 页面：[frontend/src/pages/AnChatPage.tsx](../frontend/src/pages/AnChatPage.tsx)，路由 `/chat`；
+- 本地保存最近 40 条消息（`localStorage: an_chat_history_v1`），会话编号存
+  `an_chat_session_v1`；
+- 控制台输出：`📤 发送给 Edge Function ai-chat`、`📥 Edge Function 返回`
+
+### 命令行自测
+
+```bash
+curl -X POST "https://jnzigrtvrvlvrqcunqdq.supabase.co/functions/v1/ai-chat" \
+  -H "apikey: sb_publishable_hDuTfYVHllEfMM1A-W1BIA_cillRotA" \
+  -H "Authorization: Bearer sb_publishable_hDuTfYVHllEfMM1A-W1BIA_cillRotA" \
+  -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"只回复四个字：聊天测试"}]}'
+```
+

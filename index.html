@@ -1,22 +1,25 @@
 <!DOCTYPE html>
-<!-- 安家成 | 日期：2026-10-26 | 模型：Seed-Code | 功能：课堂实践作品集导航首页，收录所有练习页 -->
+<!-- 安家成 | 日期：2026-11-26 | 模型：DeepSeek-V4.1-Flash | 功能：作品集首页（静态页面画廊 + 简历主视觉） -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="安家成的《高级网页设计》课堂实践作品集与页面导航。">
-    <title>安家成 | 高级网页设计课堂实践</title>
+    <meta name="description" content="安家成的《高级网页设计》静态页面作品集：HTML/CSS/JavaScript/可视化练习与个人简历。">
+    <title>安家成 | 高级网页设计作品集</title>
     <style>
         :root {
-            --ink: #1f2937;
-            --muted: #667085;
-            --paper: #fffdf8;
-            --cream: #f6efe3;
-            --orange: #e86f51;
-            --orange-dark: #bd4d35;
-            --blue: #315c72;
-            --line: #eadfce;
-            --shadow: 0 18px 45px rgba(78, 55, 31, 0.12);
+            --an-ink: #232a35;
+            --an-muted: #6d7583;
+            --an-paper: #fffdf8;
+            --an-bg: #f5f1e8;
+            --an-orange: #e0654a;
+            --an-orange-dark: #bd4a31;
+            --an-navy: #16324f;
+            --an-navy-deep: #0c2033;
+            --an-gold: #c9a227;
+            --an-gold-soft: #e8d59a;
+            --an-line: #e7ddcb;
+            --an-shadow: 0 18px 45px rgba(78, 55, 31, 0.12);
         }
 
         * {
@@ -29,696 +32,1157 @@
 
         body {
             margin: 0;
-            color: var(--ink);
-            background: var(--cream);
-            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            color: var(--an-ink);
+            background: var(--an-bg);
+            font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
             line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
         a {
             color: inherit;
         }
 
-        .page-shell {
-            min-height: 100vh;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 12% 8%, rgba(232, 111, 81, 0.14), transparent 27rem),
-                linear-gradient(135deg, #fffdf8 0%, #f8f0e5 57%, #f2e4d3 100%);
-        }
-
-        header {
-            width: min(1120px, calc(100% - 40px));
-            margin: 0 auto;
-            padding: 28px 0 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-        }
-
-        .brand-mark {
-            width: 42px;
-            height: 42px;
-            display: grid;
-            place-items: center;
-            color: white;
-            border-radius: 12px 12px 12px 3px;
-            background: var(--orange);
-            box-shadow: 4px 4px 0 rgba(49, 92, 114, 0.16);
-        }
-
-        nav a {
-            color: var(--blue);
-            font-size: 14px;
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-        }
-
-        nav a:hover,
-        nav a:focus-visible {
-            color: var(--orange-dark);
-            border-color: currentColor;
-        }
-
-        .hero {
-            width: min(1120px, calc(100% - 40px));
-            margin: 0 auto;
-            padding: 82px 0 96px;
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
-            align-items: center;
-            gap: 72px;
-        }
-
-        .eyebrow {
-            margin: 0 0 14px;
-            color: var(--orange-dark);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-        }
-
         h1,
         h2,
+        h3,
         p {
             margin-top: 0;
         }
 
-        h1 {
-            max-width: 720px;
-            margin-bottom: 24px;
-            font-family: Georgia, "Microsoft YaHei", serif;
-            font-size: clamp(42px, 7vw, 78px);
-            line-height: 1.08;
-            letter-spacing: -0.03em;
+        .an_shell {
+            min-height: 100vh;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 10% 4%, rgba(224, 101, 74, 0.13), transparent 28rem),
+                radial-gradient(circle at 94% 2%, rgba(22, 50, 79, 0.12), transparent 30rem),
+                linear-gradient(135deg, #fffdf8 0%, #f8f1e4 58%, #f2e6d4 100%);
         }
 
-        h1 span {
-            color: var(--orange);
+        /* ==================== 页头 ==================== */
+        .an_header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 253, 248, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--an-line);
         }
 
-        .hero-copy {
-            max-width: 640px;
-            color: var(--muted);
-            font-size: 17px;
+        .an_header-inner {
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 14px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
         }
 
-        .hero-actions {
+        .an_brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+        }
+
+        .an_brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            border-radius: 12px 12px 12px 3px;
+            background: var(--an-orange);
+            box-shadow: 4px 4px 0 rgba(22, 50, 79, 0.16);
+        }
+
+        .an_brand small {
+            display: block;
+            color: var(--an-muted);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+        }
+
+        .an_nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .an_nav a {
+            padding: 7px 13px;
+            border-radius: 999px;
+            color: #4d5460;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .an_nav a:hover {
+            color: var(--an-orange-dark);
+            background: rgba(224, 101, 74, 0.08);
+        }
+
+        .an_nav a.an_nav-strong {
+            color: #fff;
+            background: var(--an-navy);
+            box-shadow: 0 4px 12px rgba(22, 50, 79, 0.24);
+        }
+
+        /* ==================== Hero ==================== */
+        .an_hero-wrap {
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 66px 0 26px;
+        }
+
+        .an_hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+            align-items: center;
+            gap: 56px;
+        }
+
+        .an_eyebrow {
+            margin: 0 0 14px;
+            color: var(--an-orange-dark);
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+        }
+
+        .an_hero h1 {
+            margin: 0 0 20px;
+            font-family: Georgia, "Songti SC", "SimSun", serif;
+            font-size: clamp(40px, 5.4vw, 66px);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .an_hero h1 span {
+            color: var(--an-orange);
+        }
+
+        .an_hero-copy {
+            max-width: 34em;
+            margin-bottom: 26px;
+            color: var(--an-muted);
+            font-size: 15.5px;
+        }
+
+        .an_hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 30px;
+            gap: 12px;
         }
 
-        .button {
+        .an_button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
             min-height: 46px;
-            padding: 0 20px;
-            border: 1px solid var(--orange);
-            border-radius: 5px;
-            color: white;
-            background: var(--orange);
+            padding: 0 22px;
+            border: 1px solid var(--an-orange);
+            border-radius: 6px;
+            color: #fff;
+            background: var(--an-orange);
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
-            transition: transform 180ms ease, background 180ms ease;
+            transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .button.secondary {
-            color: var(--blue);
-            background: transparent;
-            border-color: var(--line);
-        }
-
-        .button:hover,
-        .button:focus-visible {
-            background: var(--orange-dark);
+        .an_button:hover {
+            background: var(--an-orange-dark);
             transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(189, 74, 49, 0.24);
         }
 
-        .button.secondary:hover,
-        .button.secondary:focus-visible {
-            color: var(--orange-dark);
+        .an_button-secondary {
+            color: var(--an-navy);
+            background: transparent;
+            border-color: rgba(22, 50, 79, 0.22);
+        }
+
+        .an_button-secondary:hover {
+            color: var(--an-navy-deep);
             background: #fffaf1;
+            box-shadow: 0 10px 22px rgba(78, 55, 31, 0.12);
         }
 
-        .hero-note {
+        /* 简历主视觉 */
+        .an_resume-card {
             position: relative;
-            min-height: 250px;
-            padding: 30px;
-            border: 1px solid rgba(49, 92, 114, 0.18);
-            border-radius: 50% 50% 12px 12px;
-            color: white;
-            background: var(--blue);
-            box-shadow: var(--shadow);
-            transform: rotate(3deg);
+            display: block;
+            padding: 30px 30px 26px;
+            border: 1px solid rgba(201, 162, 39, 0.42);
+            border-radius: 22px;
+            color: #eef3f8;
+            text-decoration: none;
+            background:
+                radial-gradient(circle at 82% 4%, rgba(201, 162, 39, 0.3), transparent 16rem),
+                linear-gradient(158deg, #1b3a5b 0%, var(--an-navy-deep) 100%);
+            box-shadow: 0 26px 55px rgba(15, 32, 51, 0.32);
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
 
-        .hero-note::after {
+        .an_resume-card::after {
             content: "";
             position: absolute;
-            right: 26px;
-            bottom: 22px;
-            width: 66px;
-            height: 10px;
-            border-top: 2px solid rgba(255, 255, 255, 0.55);
-            border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+            right: -70px;
+            bottom: -80px;
+            width: 210px;
+            height: 210px;
+            border: 1px solid rgba(201, 162, 39, 0.25);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
-        .hero-note strong {
+        .an_resume-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 34px 70px rgba(15, 32, 51, 0.4);
+        }
+
+        .an_resume-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 11px;
+            border: 1px solid rgba(201, 162, 39, 0.55);
+            border-radius: 999px;
+            color: var(--an-gold-soft);
+            font-size: 11.5px;
+            letter-spacing: 0.1em;
+        }
+
+        .an_resume-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 18px 0 20px;
+        }
+
+        .an_resume-avatar {
+            width: 72px;
+            height: 72px;
+            flex: none;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 18%;
+            border: 2px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+        }
+
+        .an_resume-name {
+            margin: 0;
+            font-size: 25px;
+            letter-spacing: 0.12em;
+            color: #fff;
+        }
+
+        .an_resume-role {
+            margin: 2px 0 0;
+            color: var(--an-gold-soft);
+            font-size: 12.5px;
+            letter-spacing: 0.06em;
+        }
+
+        .an_resume-desc {
+            margin: 0 0 18px;
+            color: #c6d4e2;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .an_resume-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .an_resume-tags span {
+            padding: 3px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #dbe6f1;
+            font-size: 11.5px;
+        }
+
+        .an_resume-go {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--an-gold-soft);
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .an_resume-go em {
+            font-style: normal;
+            transition: transform 0.2s ease;
+        }
+
+        .an_resume-card:hover .an_resume-go em {
+            transform: translateX(5px);
+        }
+
+        /* 统计条 */
+        .an_stats {
+            margin-top: 44px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--an-line);
+            border-radius: 14px;
+            background: rgba(255, 253, 248, 0.78);
+            overflow: hidden;
+        }
+
+        .an_stat {
+            padding: 16px 22px;
+            border-left: 1px solid var(--an-line);
+        }
+
+        .an_stat:first-child {
+            border-left: none;
+        }
+
+        .an_stat span {
             display: block;
-            margin-bottom: 18px;
-            color: #f8c9a7;
-            font-family: Georgia, serif;
-            font-size: 46px;
-            line-height: 1;
+            color: var(--an-muted);
+            font-size: 11.5px;
+            letter-spacing: 0.12em;
         }
 
-        .hero-note p {
-            margin-bottom: 0;
-            font-size: 15px;
+        .an_stat strong {
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 25px;
+            line-height: 1.3;
+            color: var(--an-navy);
         }
 
-        .work-section {
-            padding: 72px 0 88px;
-            background: var(--paper);
+        .an_stat strong small {
+            margin-left: 4px;
+            color: var(--an-muted);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 400;
         }
 
-        .section-inner {
-            width: min(1120px, calc(100% - 40px));
+        /* ==================== 静态页面画廊 ==================== */
+        .an_works {
+            margin-top: 64px;
+            padding: 58px 0 74px;
+            background: var(--an-paper);
+            border-top: 1px solid var(--an-line);
+        }
+
+        .an_section-inner {
+            width: min(1160px, calc(100% - 40px));
             margin: 0 auto;
         }
 
-        .section-heading {
+        .an_section-head {
             display: flex;
-            align-items: end;
+            align-items: flex-end;
             justify-content: space-between;
             gap: 24px;
-            margin-bottom: 30px;
+            margin-bottom: 22px;
         }
 
-        h2 {
-            margin-bottom: 6px;
-            font-family: Georgia, "Microsoft YaHei", serif;
-            font-size: 34px;
+        .an_section-head h2 {
+            margin: 0 0 4px;
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 32px;
             line-height: 1.2;
         }
 
-        .section-heading p {
-            margin-bottom: 0;
-            color: var(--muted);
-        }
-
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .work-card {
-            display: flex;
-            min-height: 226px;
-            flex-direction: column;
-            padding: 24px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: white;
-            text-decoration: none;
-            box-shadow: 0 5px 0 rgba(232, 111, 81, 0.05);
-            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-        }
-
-        .work-card:hover,
-        .work-card:focus-visible {
-            border-color: rgba(232, 111, 81, 0.55);
-            box-shadow: 0 14px 25px rgba(78, 55, 31, 0.1);
-            transform: translateY(-5px);
-        }
-
-        .work-number {
-            color: var(--orange);
-            font-family: Georgia, serif;
-            font-size: 28px;
-        }
-
-        .work-card h3 {
-            margin: 10px 0 8px;
-            color: var(--blue);
-            font-size: 20px;
-        }
-
-        .work-card p {
-            margin-bottom: 18px;
-            color: var(--muted);
+        .an_section-head p {
+            margin: 0;
+            color: var(--an-muted);
             font-size: 14px;
         }
 
-        .visit {
-            margin-top: auto;
-            color: var(--orange-dark);
+        .an_filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .an_filter {
+            padding: 6px 15px;
+            border: 1px solid var(--an-line);
+            border-radius: 999px;
+            background: #fff;
+            color: #4b5260;
+            font-family: inherit;
             font-size: 13px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .an_filter:hover {
+            border-color: rgba(224, 101, 74, 0.45);
+            color: var(--an-orange-dark);
+        }
+
+        .an_filter.an_active {
+            border-color: var(--an-navy);
+            background: var(--an-navy);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(22, 50, 79, 0.22);
+        }
+
+        .an_filter-count {
+            margin: 0 0 18px 2px;
+            color: var(--an-muted);
+            font-size: 12.5px;
+        }
+
+        .an_filter-count strong {
+            color: var(--an-orange-dark);
+        }
+
+        .an_grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .an_work-card {
+            display: flex;
+            min-height: 208px;
+            flex-direction: column;
+            padding: 22px;
+            border: 1px solid var(--an-line);
+            border-radius: 10px;
+            background: #fff;
+            text-decoration: none;
+            box-shadow: 0 4px 0 rgba(224, 101, 74, 0.05);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .an_work-card:hover,
+        .an_work-card:focus-visible {
+            border-color: rgba(224, 101, 74, 0.55);
+            box-shadow: 0 16px 28px rgba(78, 55, 31, 0.12);
+            transform: translateY(-4px);
+            outline: none;
+        }
+
+        .an_work-num {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--an-orange);
+            font-family: Georgia, serif;
+            font-size: 24px;
+        }
+
+        .an_work-badge {
+            padding: 1px 8px;
+            border-radius: 999px;
+            background: rgba(201, 162, 39, 0.18);
+            color: #8a6d0f;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .an_work-card h3 {
+            margin: 8px 0 7px;
+            color: var(--an-navy);
+            font-size: 18px;
+            line-height: 1.45;
+        }
+
+        .an_work-card p {
+            margin: 0 0 14px;
+            color: var(--an-muted);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .an_visit {
+            margin-top: auto;
+            color: var(--an-orange-dark);
+            font-size: 12.5px;
             font-weight: 700;
         }
 
-        .prompt-section {
-            padding: 62px 0 72px;
-            background: #315c72;
-            color: white;
+        /* 简历卡片（画廊首卡） */
+        .an_work-resume {
+            border: 1px solid rgba(201, 162, 39, 0.5);
+            background:
+                radial-gradient(circle at 88% 6%, rgba(201, 162, 39, 0.24), transparent 12rem),
+                linear-gradient(158deg, #1b3a5b 0%, var(--an-navy-deep) 100%);
         }
 
-        .prompt-box {
+        .an_work-resume .an_work-num {
+            color: var(--an-gold-soft);
+        }
+
+        .an_work-resume h3,
+        .an_work-resume .an_visit {
+            color: #fff;
+        }
+
+        .an_work-resume p {
+            color: #c3d2e1;
+        }
+
+        .an_work-resume .an_work-badge {
+            background: rgba(201, 162, 39, 0.22);
+            color: var(--an-gold-soft);
+        }
+
+        .an_work-resume:hover {
+            border-color: var(--an-gold);
+        }
+
+        .an_hidden {
+            display: none !important;
+        }
+
+        /* 接口项目入口 */
+        .an_showcase-card {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            padding: 26px 30px;
+            border: 1px solid rgba(22, 50, 79, 0.16);
+            border-radius: 14px;
+            text-decoration: none;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(224, 101, 74, 0.16), transparent 16rem),
+                linear-gradient(120deg, #fdfbf5, #f6efe2);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .an_showcase-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(224, 101, 74, 0.5);
+            box-shadow: 0 18px 34px rgba(78, 55, 31, 0.12);
+        }
+
+        .an_showcase-text small {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--an-orange-dark);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .an_showcase-text strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--an-navy);
+            font-size: 21px;
+        }
+
+        .an_showcase-text p {
+            margin: 0;
+            color: var(--an-muted);
+            font-size: 13.5px;
+        }
+
+        .an_showcase-go {
+            flex: none;
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid rgba(22, 50, 79, 0.2);
+            color: var(--an-navy);
+            font-size: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .an_showcase-card:hover .an_showcase-go {
+            border-color: var(--an-orange);
+            background: var(--an-orange);
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        /* ==================== 本次要求 ==================== */
+        .an_prompt {
+            padding: 54px 0 62px;
+            background: var(--an-navy);
+            color: #fff;
+        }
+
+        .an_prompt-box {
             max-width: 900px;
             padding-left: 22px;
-            border-left: 3px solid #f8c9a7;
+            border-left: 3px solid var(--an-gold-soft);
         }
 
-        .prompt-box h2 {
-            color: #f8c9a7;
+        .an_prompt-box h2 {
+            margin: 0 0 10px;
+            color: var(--an-gold-soft);
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 26px;
         }
 
-        .prompt-box p {
-            margin-bottom: 0;
+        .an_prompt-box p {
+            margin: 0;
             color: rgba(255, 255, 255, 0.86);
-            font-size: 15px;
+            font-size: 14.5px;
+            line-height: 1.85;
         }
 
-        footer {
-            padding: 24px 20px;
-            color: var(--muted);
-            background: var(--paper);
+        /* ==================== 页脚 ==================== */
+        .an_footer {
+            padding: 22px 20px;
+            color: var(--an-muted);
+            background: var(--an-paper);
             text-align: center;
-            font-size: 13px;
+            font-size: 12.5px;
         }
 
-        @media (max-width: 780px) {
-            header {
-                padding-top: 20px;
-            }
+        /* 渐入 */
+        .an_reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
 
-            nav {
-                display: none;
-            }
+        .an_reveal.an_show {
+            opacity: 1;
+            transform: none;
+        }
 
-            .hero {
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 980px) {
+            .an_hero {
                 grid-template-columns: 1fr;
-                gap: 42px;
-                padding: 60px 0 72px;
+                gap: 36px;
             }
 
-            .hero-note {
-                max-width: 390px;
-                transform: rotate(1deg);
+            .an_resume-card {
+                max-width: 460px;
             }
 
-            .section-heading {
-                display: block;
-            }
-
-            .section-heading p {
-                margin-top: 12px;
-            }
-
-            .work-grid {
+            .an_grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 500px) {
-            header,
-            .hero,
-            .section-inner {
-                width: min(100% - 28px, 1120px);
+        @media (max-width: 720px) {
+            .an_header-inner {
+                flex-wrap: wrap;
+                gap: 10px;
             }
 
-            h1 {
-                font-size: 44px;
+            .an_nav {
+                order: 3;
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 2px;
             }
 
-            .work-grid {
+            .an_nav a {
+                white-space: nowrap;
+            }
+
+            .an_hero-wrap {
+                padding-top: 46px;
+            }
+
+            .an_stats {
                 grid-template-columns: 1fr;
             }
 
-            .work-card {
-                min-height: 190px;
+            .an_stat {
+                border-left: none;
+                border-top: 1px solid var(--an-line);
+            }
+
+            .an_stat:first-child {
+                border-top: none;
+            }
+
+            .an_section-head {
+                display: block;
+            }
+
+            .an_showcase-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .an_grid {
+                grid-template-columns: 1fr;
+            }
+
+            .an_work-card {
+                min-height: 176px;
+            }
+
+            .an_footer {
+                font-size: 11.5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .an_reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="page-shell">
-        <header>
-            <a class="brand" href="index.html" aria-label="返回首页">
-                <span class="brand-mark">安</span>
-                <span>高级网页设计</span>
-            </a>
-            <nav aria-label="页面导航">
-                <a href="#works">课堂实践</a>
-                <span aria-hidden="true"> / </span>
-                <a href="#prompt">本次要求</a>
-            </nav>
+    <div class="an_shell">
+        <header class="an_header">
+            <div class="an_header-inner">
+                <a class="an_brand" href="index.html" aria-label="返回首页">
+                    <span class="an_brand-mark">安</span>
+                    <span>
+                        高级网页设计
+                        <small>AN · WEB PRACTICE</small>
+                    </span>
+                </a>
+                <nav class="an_nav" aria-label="页面导航">
+                    <a class="an_nav-strong" href="resume.html">简历</a>
+                    <a href="#an_works">静态页面</a>
+                    <a href="project-showcase.html">接口项目</a>
+                    <a href="#an_prompt">本次要求</a>
+                </nav>
+            </div>
         </header>
 
         <main>
-            <section class="hero" aria-labelledby="page-title">
-                <div>
-                    <p class="eyebrow">CLASSROOM PRACTICE · 2026</p>
-                    <h1 id="page-title">安家成的<br><span>高级网页设计</span></h1>
-                    <p class="hero-copy">这里收录了《高级网页设计》课程中的 HTML、超链接、表单与 CSS 练习。每一个入口，都是从代码走向页面的一小步。</p>
-                    <div class="hero-actions">
-                        <a class="button" href="#works">浏览全部实践</a>
-                        <a class="button secondary" href="15-1.html">查看最新练习</a>
-                    </div>
-                </div>
-                <aside class="hero-note" aria-label="课程信息">
-                    <strong>01—17</strong>
-                    <p>四十八个课堂页面<br>一份持续完善的网页设计记录</p>
-                </aside>
-            </section>
-
-            <section class="work-section" id="works" aria-labelledby="works-title">
-                <div class="section-inner">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">MY HTML FILES</p>
-                            <h2 id="works-title">课堂实践目录</h2>
+            <!-- ==================== Hero ==================== -->
+            <div class="an_hero-wrap">
+                <section class="an_hero" aria-labelledby="an_pageTitle">
+                    <div>
+                        <p class="an_eyebrow">STATIC PAGES · 2026 PORTFOLIO</p>
+                        <h1 id="an_pageTitle">安家成的<br><span>网页作品集</span></h1>
+                        <p class="an_hero-copy">
+                            这里只收录可以离线打开的纯静态页面：从 HTML 结构、CSS 布局到 JavaScript 交互，
+                            再到 Canvas、SVG、ECharts 与 Three.js。依赖后台接口或大模型的项目单独整理在项目介绍页。
+                        </p>
+                        <div class="an_hero-actions">
+                            <a class="an_button" href="resume.html">查看个人简历</a>
+                            <a class="an_button an_button-secondary" href="#an_works">浏览静态页面</a>
                         </div>
-                        <p>点击卡片，打开对应的本地网页。</p>
                     </div>
-                    <div class="work-grid">
-                        <a class="work-card" href="1.html">
-                            <span class="work-number">01</span>
+
+                    <a class="an_resume-card an_reveal" href="resume.html" aria-label="打开个人简历">
+                        <span class="an_resume-badge">重点作品</span>
+                        <div class="an_resume-top">
+                            <img class="an_resume-avatar" src="image/an_resume_avatar.jpg" alt="安家成证件照">
+                            <div>
+                                <h2 class="an_resume-name">安家成</h2>
+                                <p class="an_resume-role">求职意向 · Python 工程师</p>
+                            </div>
+                        </div>
+                        <p class="an_resume-desc">
+                            双栏 A4 简历排版，深蓝与金色主视觉，Canvas 粒子连线背景动画，支持响应式与一键打印导出 PDF。
+                        </p>
+                        <div class="an_resume-tags">
+                            <span>双栏排版</span>
+                            <span>Canvas 粒子</span>
+                            <span>响应式</span>
+                            <span>打印 A4</span>
+                        </div>
+                        <span class="an_resume-go">打开简历 <em>→</em></span>
+                    </a>
+                </section>
+
+                <section class="an_stats" aria-label="作品统计">
+                    <div class="an_stat">
+                        <span>STATIC PAGES</span>
+                        <strong>41 <small>个静态页面</small></strong>
+                    </div>
+                    <div class="an_stat">
+                        <span>API PROJECTS</span>
+                        <strong>5 <small>组接口 / AI 项目</small></strong>
+                    </div>
+                    <div class="an_stat">
+                        <span>CHAPTERS</span>
+                        <strong>01—18 <small>课程练习章节</small></strong>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==================== 静态页面画廊 ==================== -->
+            <section class="an_works" id="an_works" aria-labelledby="an_worksTitle">
+                <div class="an_section-inner">
+                    <div class="an_section-head">
+                        <div>
+                            <p class="an_eyebrow">STATIC HTML GALLERY</p>
+                            <h2 id="an_worksTitle">静态页面画廊</h2>
+                        </div>
+                        <p>全部为原生 HTML / CSS / JavaScript，可直接双击打开。</p>
+                    </div>
+
+                    <div class="an_filters" role="group" aria-label="按类型筛选">
+                        <button class="an_filter an_active" type="button" data-an-target="all">全部</button>
+                        <button class="an_filter" type="button" data-an-target="resume">简历</button>
+                        <button class="an_filter" type="button" data-an-target="html">HTML 基础</button>
+                        <button class="an_filter" type="button" data-an-target="css">CSS 与布局</button>
+                        <button class="an_filter" type="button" data-an-target="js">JavaScript</button>
+                        <button class="an_filter" type="button" data-an-target="viz">可视化与 3D</button>
+                    </div>
+                    <p class="an_filter-count">当前展示 <strong id="an_visibleCount">41</strong> 个静态页面</p>
+
+                    <div class="an_grid" id="an_grid">
+                        <a class="an_work-card an_work-resume an_reveal" data-an-chapter="resume" href="resume.html">
+                            <span class="an_work-num">01 <span class="an_work-badge">重点</span></span>
+                            <h3>个人简历 HTML 版</h3>
+                            <p>双栏简历排版 + Canvas 粒子连线背景动画，支持响应式与打印导出 PDF。</p>
+                            <span class="an_visit">打开页面 →</span>
+                        </a>
+                        <a class="an_work-card an_reveal" data-an-chapter="html" href="1.html">
+                            <span class="an_work-num">02</span>
                             <h3>HTML 初识</h3>
                             <p>从最简单的网页结构和文本内容开始。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="2-1.html">
-                            <span class="work-number">02</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="html" href="2-1.html">
+                            <span class="an_work-num">03</span>
                             <h3>HTML 元素</h3>
                             <p>练习标题、段落、列表、区块与行内元素。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="2-2.html">
-                            <span class="work-number">03</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="html" href="2-2.html">
+                            <span class="an_work-num">04</span>
                             <h3>超链接与图像</h3>
                             <p>认识超链接、图片、图片链接和数据表格。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="3-1.html">
-                            <span class="work-number">04</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="html" href="3-1.html">
+                            <span class="an_work-num">05</span>
                             <h3>HTML 表单</h3>
                             <p>体验输入框、单选、多选、下拉框和按钮。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="3-2css.html">
-                            <span class="work-number">05</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="3-2css.html">
+                            <span class="an_work-num">06</span>
                             <h3>CSS 入门</h3>
                             <p>使用选择器、颜色、尺寸和盒子完成样式练习。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="4-1css2.html">
-                            <span class="work-number">06</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="4-1css2.html">
+                            <span class="an_work-num">07</span>
                             <h3>CSS 进阶</h3>
                             <p>练习群组选择器、后代选择器与层叠继承。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="5-1层叠与继承.html">
-                            <span class="work-number">07</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="5-1层叠与继承.html">
+                            <span class="an_work-num">08</span>
                             <h3>层叠与继承</h3>
                             <p>深入理解 CSS 样式的层叠规则与属性继承。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="5-2盒模型.html">
-                            <span class="work-number">08</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="5-2盒模型.html">
+                            <span class="an_work-num">09</span>
                             <h3>盒模型</h3>
                             <p>认识内容、内边距、边框和外边距组成的盒模型。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="6-1flex.html">
-                            <span class="work-number">09</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="6-1flex.html">
+                            <span class="an_work-num">10</span>
                             <h3>Flex 布局</h3>
                             <p>使用 Flex 实现灵活、整齐的页面布局。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="6-2.html">
-                            <span class="work-number">10</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="6-2.html">
+                            <span class="an_work-num">11</span>
                             <h3>布局练习</h3>
                             <p>综合运用 CSS 完成页面结构与视觉排列。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="7-1上图下文.html">
-                            <span class="work-number">11</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="7-1上图下文.html">
+                            <span class="an_work-num">12</span>
                             <h3>上图下文</h3>
                             <p>练习图片在上、文字在下的内容卡片布局。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="7-2左图右文.html">
-                            <span class="work-number">12</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="7-2左图右文.html">
+                            <span class="an_work-num">13</span>
                             <h3>左图右文</h3>
                             <p>练习图片在左、文字在右的内容布局。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="8-1css3选择器.html">
-                            <span class="work-number">13</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="8-1css3选择器.html">
+                            <span class="an_work-num">14</span>
                             <h3>CSS3 选择器</h3>
                             <p>练习伪类、伪元素与属性选择器等进阶选择器。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="9-1 transition.html">
-                            <span class="work-number">14</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="9-1 transition.html">
+                            <span class="an_work-num">15</span>
                             <h3>CSS3 过渡</h3>
                             <p>使用 transition 实现状态变化的平滑过渡效果。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="10-1 animation.html">
-                            <span class="work-number">15</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="10-1 animation.html">
+                            <span class="an_work-num">16</span>
                             <h3>CSS3 动画</h3>
                             <p>使用 @keyframes 与 animation 属性创建关键帧动画。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="10-2.html">
-                            <span class="work-number">16</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="10-2.html">
+                            <span class="an_work-num">17</span>
                             <h3>动画练习 · 二</h3>
                             <p>更多 CSS3 关键帧动画综合练习。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="10-3.html">
-                            <span class="work-number">17</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="10-3.html">
+                            <span class="an_work-num">18</span>
                             <h3>动画练习 · 三</h3>
                             <p>继续探索 CSS 动画的创意玩法。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="10-4.html">
-                            <span class="work-number">18</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="10-4.html">
+                            <span class="an_work-num">19</span>
                             <h3>动画练习 · 四</h3>
                             <p>综合运用过渡与动画完成创意作品。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="11-1.html">
-                            <span class="work-number">19</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="11-1.html">
+                            <span class="an_work-num">20</span>
                             <h3>综合练习 · 一</h3>
                             <p>结合多种 CSS 技术完成页面综合练习。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="11-2.html">
-                            <span class="work-number">20</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="css" href="11-2.html">
+                            <span class="an_work-num">21</span>
                             <h3>综合练习 · 二</h3>
                             <p>进一步整合布局、动画与交互效果。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="13-1.html">
-                            <span class="work-number">21</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="13-1.html">
+                            <span class="an_work-num">22</span>
                             <h3>JavaScript · 一</h3>
                             <p>开始使用 JavaScript 编写交互式网页。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="13-2.html">
-                            <span class="work-number">22</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="13-2.html">
+                            <span class="an_work-num">23</span>
                             <h3>JavaScript · 二</h3>
                             <p>继续练习 JavaScript 基础语法与交互。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="13-3.html">
-                            <span class="work-number">23</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="13-3.html">
+                            <span class="an_work-num">24</span>
                             <h3>JavaScript · 三</h3>
                             <p>更多 JavaScript 实践练习。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="14-1.html">
-                            <span class="work-number">24</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="14-1.html">
+                            <span class="an_work-num">25</span>
                             <h3>JS 弹窗与输入</h3>
                             <p>使用 alert、prompt、confirm 实现浏览器交互。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="14-2.html">
-                            <span class="work-number">25</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="14-2.html">
+                            <span class="an_work-num">26</span>
                             <h3>JS 数据类型</h3>
                             <p>演示 String、Number、Boolean、Null、Undefined、Symbol 六种基本类型。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="15-1.html">
-                            <span class="work-number">26</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="15-1.html">
+                            <span class="an_work-num">27</span>
                             <h3>数7 游戏</h3>
                             <p>100 个盒子，按数7规则（7的倍数 / 个位为7）显示或隐藏数字。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="15-2.html">
-                            <span class="work-number">27</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="15-2.html">
+                            <span class="an_work-num">28</span>
                             <h3>JS 循环与条件</h3>
                             <p>演示 for / for-of / while / break 以及 if / else / switch / 三元运算符。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="16-1.html">
-                            <span class="work-number">28</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="16-1.html">
+                            <span class="an_work-num">29</span>
                             <h3>JS 数组方法</h3>
-                            <p>用可点击的"数组实验室"演示 push、pop、splice、filter、map、reduce 等 15 个数组方法。</p>
-                            <span class="visit">打开页面 →</span>
+                            <p>用可点击的「数组实验室」演示 push、pop、splice、filter、map、reduce 等 15 个数组方法。</p>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="16-2.html">
-                            <span class="work-number">29</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="16-2.html">
+                            <span class="an_work-num">30</span>
                             <h3>JS 对象</h3>
                             <p>对象解剖室：结构、增删改查、遍历、方法与 this、引用与浅拷贝五大演示模块。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="16-3.html">
-                            <span class="work-number">30</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="16-3.html">
+                            <span class="an_work-num">31</span>
                             <h3>影视剧排行榜</h3>
                             <p>每日 / 每周 / 每月 / 全部 四个 tab 切换，两列展示 1~10 名，前三名红色序号块。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="17-1.html">
-                            <span class="work-number">31</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="17-1.html">
+                            <span class="an_work-num">32</span>
                             <h3>JSON 展示</h3>
                             <p>JSON 字符串与对象互转、美化缩进、语法高亮、数组渲染表格、遍历字段。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="17-2.html">
-                            <span class="work-number">32</span>
-                            <h3>fetch 跨域接口</h3>
-                            <p>重制版：fetch 原生请求开放 CORS 的 JSONPlaceholder Posts 与 Todos 两个接口并渲染。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="17-3.html">
-                            <span class="work-number">33</span>
-                            <h3>商品列表</h3>
-                            <p>fetch dummyjson products?limit=8，卡片网格展示，点击跳转详情页。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="17-3-detail.html">
-                            <span class="work-number">34</span>
-                            <h3>商品详情</h3>
-                            <p>通过 URL ?id= 参数 fetch dummyjson products/{id}，多图缩略图切换、折扣价计算。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="17-4.html">
-                            <span class="work-number">35</span>
-                            <h3>API 接口测试</h3>
-                            <p>GET/POST/PUT/DELETE 测试工具，自定义 URL/Headers/Body，展示状态码/耗时/响应头/错误提示。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="17-5.html">
-                            <span class="work-number">36</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="17-5.html">
+                            <span class="an_work-num">33</span>
                             <h3>定时器 setTimeout/setInterval</h3>
                             <p>5 个可交互示例：延迟消息、进度条、实时时钟、数字滚动、支持暂停恢复的秒表。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="17-6.html">
-                            <span class="work-number">37</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="js" href="17-6.html">
+                            <span class="an_work-num">34</span>
                             <h3>Promise 异步流程 · 包饺子</h3>
                             <p>Promise + async/await + Promise.all：买原料 → 取原料 → 并行和面+做馅 → 包饺子 → 吃饺子。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="18-1.html">
-                            <span class="work-number">38</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="viz" href="18-1.html">
+                            <span class="an_work-num">35</span>
                             <h3>Canvas 粒子动画</h3>
                             <p>原生 Canvas 粒子系统：文字采样 + 四模式动画（聚集/爆发/飘浮/波浪）+ 鼠标互动。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="18-2.html">
-                            <span class="work-number">39</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="viz" href="18-2.html">
+                            <span class="an_work-num">36</span>
                             <h3>Canvas 电商系统架构图</h3>
                             <p>五层架构（客户端/网关/业务/数据/基础设施）原生绘制，悬停高亮 + 连线 + 一键导出 PNG。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="18-3.html">
-                            <span class="work-number">40</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="viz" href="18-3.html">
+                            <span class="an_work-num">37</span>
                             <h3>SVG 科研方向智能客服架构</h3>
                             <p>七层架构（交互→网关→核心→AI→知识库→基建→科研闭环），内嵌 SVG，可导出 SVG/PNG。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="18-4.html">
-                            <span class="work-number">41</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="viz" href="18-4.html">
+                            <span class="an_work-num">38</span>
                             <h3>ECharts 图表示例</h3>
                             <p>本地离线 echarts.min.js：双 Y 轴混合图 + 环形饼图（圆角扇区）。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="18-6.html">
-                            <span class="work-number">42</span>
-                            <h3>Mermaid 流程图 & ER 图</h3>
+                        <a class="an_work-card an_reveal" data-an-chapter="viz" href="18-6.html">
+                            <span class="an_work-num">39</span>
+                            <h3>Mermaid 流程图 &amp; ER 图</h3>
                             <p>本地离线 mermaid.min.js：智能客服消息处理流程（flowchart）+ 完整 ER 模型（erDiagram）。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="18-7.html">
-                            <span class="work-number">43</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="viz" href="18-7.html">
+                            <span class="an_work-num">40</span>
                             <h3>Three.js 3D 场景</h3>
                             <p>本地离线 three.min.js：彩色几何体阵列（4 种形状可切）+ 旋转粒子星空（6000 点 + 地球）。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
-                        <a class="work-card" href="18-8.html">
-                            <span class="work-number">44</span>
+                        <a class="an_work-card an_reveal" data-an-chapter="viz" href="18-8.html">
+                            <span class="an_work-num">41</span>
                             <h3>ECharts 数据可视化大屏</h3>
                             <p>三列布局 + 中国地图（GeoJSON 本地注册）+ 6 个图表组件 + 实时订单滚动 + 顶栏时间。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="chat.html">
-                            <span class="work-number">45</span>
-                            <h3>AI 聊天</h3>
-                            <p>百域实验室 baiyulabs.com/v1 + deepseek-v4.1-flash，多轮对话，控制台输出完整请求与响应。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="kb-upload.html">
-                            <span class="work-number">46</span>
-                            <h3>RAG 知识库上传</h3>
-                            <p>TXT/MD 文件上传 → 自动段落切分 → localStorage 存储 → 文件列表管理。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="kb-chat.html">
-                            <span class="work-number">47</span>
-                            <h3>RAG 知识库问答</h3>
-                            <p>BM25 检索 Top-3 片段 → 拼接 Context → LLM 生成答案，附引用来源，控制台全链路输出。</p>
-                            <span class="visit">打开页面 →</span>
-                        </a>
-                        <a class="work-card" href="review-analysis.html">
-                            <span class="work-number">48</span>
-                            <h3>商业评论 LLM 情感分析</h3>
-                            <p>Excel 上传（SheetJS 解析）→ 分批调用 LLM 判定好评/中评/差评 → ECharts 饼图 + 精选评论。</p>
-                            <span class="visit">打开页面 →</span>
+                            <span class="an_visit">打开页面 →</span>
                         </a>
                     </div>
+
+                    <a class="an_showcase-card" href="project-showcase.html">
+                        <div class="an_showcase-text">
+                            <small>API &amp; AI PROJECTS</small>
+                            <strong>接口与 AI 项目 · 5 组</strong>
+                            <p>AI 聊天、RAG 知识库、商业评论情感分析、接口调用实践、Supabase 新闻 —— 含真实截图与说明。</p>
+                        </div>
+                        <span class="an_showcase-go" aria-hidden="true">→</span>
+                    </a>
                 </div>
             </section>
 
-            <section class="prompt-section" id="prompt" aria-labelledby="prompt-title">
-                <div class="section-inner prompt-box">
-                    <p class="eyebrow">PROMPT INCLUDED</p>
-                    <h2 id="prompt-title">本页面创建要求</h2>
-                    <p>“创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为安家成的《高级网页设计》课堂实践，美化页面，页面中包括本提示词。”</p>
+            <!-- ==================== 本次要求 ==================== -->
+            <section class="an_prompt" id="an_prompt" aria-labelledby="an_promptTitle">
+                <div class="an_section-inner an_prompt-box">
+                    <p class="an_eyebrow">PROMPT INCLUDED</p>
+                    <h2 id="an_promptTitle">本次页面要求</h2>
+                    <p>
+                        “重新规划一个项目首页，用来展示静态的 html，如果该系统使用了后台接口，则不出现在该首页上，
+                        会给它创建一个介绍的 html 页面，其中包括该页面的截图和说明，形式美观。首页上突出简历的位置。”
+                    </p>
                 </div>
             </section>
         </main>
 
-        <footer>安家成 · 《高级网页设计》课堂实践 · index.html</footer>
+        <footer class="an_footer">
+            安家成 · 《高级网页设计》作品集 · 41 个静态页面 + 5 组接口项目 · 更新于 2026-11
+        </footer>
     </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var an_filters = document.querySelectorAll(".an_filter");
+            var an_cards = document.querySelectorAll(".an_work-card");
+            var an_count = document.getElementById("an_visibleCount");
+            var an_reveals = document.querySelectorAll(".an_reveal");
+            var an_reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            // 分类筛选
+            function an_applyFilter(an_target) {
+                var an_visible = 0;
+                an_cards.forEach(function (an_card) {
+                    var an_match = an_target === "all" || an_card.getAttribute("data-an-chapter") === an_target;
+                    if (an_match) {
+                        an_card.classList.remove("an_hidden");
+                        an_card.classList.add("an_show");
+                        an_visible++;
+                    } else {
+                        an_card.classList.add("an_hidden");
+                    }
+                });
+                if (an_count) an_count.textContent = String(an_visible);
+            }
+
+            an_filters.forEach(function (an_button) {
+                an_button.addEventListener("click", function () {
+                    an_filters.forEach(function (an_other) {
+                        an_other.classList.remove("an_active");
+                    });
+                    an_button.classList.add("an_active");
+                    an_applyFilter(an_button.getAttribute("data-an-target"));
+                });
+            });
+
+            // 滚动渐入
+            if ("IntersectionObserver" in window && !an_reduce) {
+                var an_observer = new IntersectionObserver(function (an_entries) {
+                    an_entries.forEach(function (an_entry) {
+                        if (an_entry.isIntersecting) {
+                            an_entry.target.classList.add("an_show");
+                            an_observer.unobserve(an_entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                an_reveals.forEach(function (an_el) {
+                    an_observer.observe(an_el);
+                });
+            } else {
+                an_reveals.forEach(function (an_el) {
+                    an_el.classList.add("an_show");
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

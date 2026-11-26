@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -120,6 +121,15 @@ function App() {
               <small>AN NEWS · Supabase 驱动</small>
             </span>
           </div>
+
+          <nav className="an_nav" aria-label="站点导航">
+            <Link className="an_nav-link an_active" to="/">
+              新闻
+            </Link>
+            <Link className="an_nav-link" to="/chat">
+              AI 聊天
+            </Link>
+          </nav>
 
           <div className="an_header-tools">
             <label className="an_search">

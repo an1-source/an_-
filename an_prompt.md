@@ -343,3 +343,30 @@ C:\Users\安家成\Desktop\全栈提示词.docx：在当前项目根目录创建
 - 提示词:
 
 > 完成一个新闻列表的设计与实现，后台和数据库使用supabase，cdn下载到本地，表里有20条有意义的模拟数据。数据库信息在根目录的database.md文件记录。所有修改的文件都在frontend目录，不修改任何backend目录，使用supabase mcp。
+
+---
+
+## 2026-11-26 13:35:53
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 完成一个基于supabase的ai聊天功能，llm api调用写在edge function里，我的api-key是 curl --request POST --url https://api.siliconflow.cn/v1/chat/completions -H Content-Type: application/json -H Authorization: Bearer YOUR_API_KEY -d {model: deepseek-ai/DeepSeek-V4-Flash, messages: [...]}
+
+---
+
+## 2026-11-26 13:50:37
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 根据Word文件，完成简历的html版的设计，页面美观，符合典型简历的要求，有canvas背景动画。
+
+---
+
+## 2026-11-26 14:39:10
+
+- 模型: DeepSeek-V4.1-Flash
+- 提示词:
+
+> 重新规划一个项目首页，用来展示静态的html，如果该系统使用了后台接口，则不出现在该首页上，会给它创建一个介绍的html页面，其中包括该页面的截图和说明，形式美观。首页上突出简历的位置。
